@@ -42,6 +42,7 @@ th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1p
 blockquote{margin:14px 0;padding:10px 16px;background:var(--tint);border-radius:9px}blockquote p{margin:0}
 
 /* Quick look */
+.repo{margin:0 0 24px}.repo .btn{display:inline-flex;align-items:center;text-decoration:none}
 .hooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .hook{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px 20px;display:flex;flex-direction:column}
 .hook .ask{color:var(--soft);font-weight:600;font-size:.95rem;margin:0}
@@ -189,6 +190,7 @@ const text = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function quick() {
   app.innerHTML = `<h1>Ten answers to know before you walk in</h1>
   <p class="lead">Remember the green phrase, and the rest of the answer follows.</p>
+  <p class="repo"><a class="btn" href="https://github.com/Gaganprasadbg/playwright-pom-framework" target="_blank" rel="noopener">View the framework on GitHub</a></p>
   <div class="hooks">${QUICK.map(([q, hook, a, code, n]) => `<section class="hook"><p class="ask">${q}</p><h2>${hook}</h2><p>${a}</p><pre tabindex="0"><code>${text(code)}</code></pre><a href="#learn/${n}">Read chapter ${n}</a></section>`).join('')}</div>
   <h2>Easy to mix up</h2>
   <div class="pairs">${PAIRS.map(([a, x, b, y]) => `<div class="pair"><div><b>${a}</b><span>${x}</span></div><div><b>${b}</b><span>${y}</span></div></div>`).join('')}</div>`;
