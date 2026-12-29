@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playwright interview prep</title>
+<meta name="description" content="Playwright and TypeScript: quick answers, flashcards and animated explanations.">
+<style>
+:root{color-scheme:light dark;--bg:#eef2f1;--panel:#fff;--ink:#14211f;--soft:#4c5f5b;--line:#c9d5d2;--brand:#0b6e5a;--brand-ink:#fff;--tint:#d9ebe6;--warn:#8a5200;--bad:#b3261e;--code:#f3f6f5;--str:#0a5f8a;--key:#8b2c6b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1716;--panel:#182321;--ink:#e6efed;--soft:#a3b5b1;--line:#30413d;--brand:#5fd0b3;--brand-ink:#06231c;--tint:#1f3a34;--warn:#f0b45c;--bad:#ff8a80;--code:#111b19;--str:#83c9f0;--key:#eba1cf}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--brand)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:750;margin-right:auto}
+nav{display:flex;gap:4px}
+nav a{padding:7px 13px;border-radius:8px;text-decoration:none;color:var(--soft);font-weight:600;white-space:nowrap}
+nav a[aria-current]{background:var(--tint);color:var(--ink)}
+main.wrap{padding-top:36px;padding-bottom:80px}main:focus{outline:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.3rem;line-height:1.3;margin:38px 0 12px}
+.lead{color:var(--soft);margin:0 0 26px;max-width:62ch}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--brand)}
+.btn.main{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=search]{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 12px;min-height:44px;max-width:100%}
+.level{font-size:.82rem;font-weight:650}
+.beginner{color:var(--brand)}.intermediate{color:var(--warn)}.senior{color:var(--bad)}.practice{color:var(--soft)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:9px;padding:13px 15px;overflow-x:auto;font-size:.86rem;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+pre code{font-size:1em}
+:not(pre)>code{background:var(--tint);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+pre i{font-style:normal}.c{color:var(--soft)}.s{color:var(--str)}.k{color:var(--key)}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);min-width:90px}
+blockquote{margin:14px 0;padding:10px 16px;background:var(--tint);border-radius:9px}blockquote p{margin:0}
+
+/* Quick look */
+.quick{display:grid;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.quick>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:4px 28px;padding:17px 20px;border-bottom:1px solid var(--line)}
+.quick>div:last-child{border:0}.quick b{line-height:1.4}.quick p{margin:0}
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 40px;margin:0}
+.mix div{padding:11px 0;border-bottom:1px solid var(--line)}.mix dt{font-weight:700}.mix dd{margin:0;color:var(--soft)}
+
+/* Flashcards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px clamp(18px,4vw,38px);margin:18px 0;min-height:300px;display:flex;flex-direction:column}
+.card h2{font-size:clamp(1.25rem,3.4vw,1.65rem);margin:10px 0 16px;text-wrap:balance}
+.card .answer{border-top:1px solid var(--line);padding-top:6px;animation:rise .25s ease-out}
+.card .try{color:var(--soft);margin:auto 0}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin:16px 0 6px}.bar i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.meta{color:var(--soft);font-size:.92rem}
+
+/* Animations */
+.scenes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.scenes .btn[aria-pressed=true]{background:var(--tint);border-color:var(--brand)}
+.stage{position:relative;height:350px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.it{position:absolute;transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.3,.8,.3,1),top .7s cubic-bezier(.3,.8,.3,1),opacity .4s,background-color .4s,border-color .4s,color .4s;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:6px 4px;text-align:center;font-size:clamp(.7rem,2.4vw,.88rem);font-weight:650;line-height:1.25}
+.it.box{background:transparent;border:1.5px dashed var(--soft);padding-top:7px;color:var(--soft);border-radius:13px}
+.it.off{opacity:0}.it.dim{opacity:.4}
+.it.go{background:var(--tint);border-color:var(--brand);color:var(--ink)}
+.it.ok{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.it.bad{background:var(--panel);border-color:var(--bad);color:var(--bad)}
+.caption{min-height:5.2em;margin:16px 0 10px;font-size:1.08rem;max-width:66ch}
+.caption b{display:block}
+
+/* Learn */
+.learn{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:84px;display:grid}
+.toc a{white-space:normal;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--soft);font-size:.95rem;line-height:1.35}
+.toc a[aria-current]{background:var(--tint);color:var(--ink);font-weight:650}
+.pick{display:none}
+details.q{background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:9px 0}
+details.q>summary{cursor:pointer;padding:13px 16px;font-weight:650;line-height:1.4}
+details.q>summary .level{display:block;padding-left:1.05em}
+details.q>div{padding:0 18px 10px}
+.search{width:100%;margin-bottom:24px}
+@media(max-width:760px){
+  header .wrap{padding-bottom:6px}nav{width:100%;justify-content:space-between}nav a{padding:8px 7px;font-size:.95rem}.toc a{white-space:normal}
+  .learn{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}.pick{display:block;width:100%;margin-bottom:22px}
+  .quick>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="logo">Playwright interview prep</span>
+  <nav aria-label="Main">
+    <a href="#quick">Quick look</a><a href="#cards">Flashcards</a><a href="#watch">Watch</a><a href="#learn">Learn</a>
+  </nav>
+</div></header>
+<main class="wrap" id="app" tabindex="-1"></main>
+
+<script>
+const CHAPTERS = /*DATA*/[];
+const ALL = CHAPTERS.flatMap((c) => c.items.map((x) => ({ ...x, chapter: c })));
+const app = document.getElementById('app');
+const $ = (s) => app.querySelector(s);
+
+/* ---------- Quick look ---------- */
+const QUICK = [
+  ['What are browser, context and page?', 'The browser is the running app. A context is one user’s separate session, like an incognito window. A page is one tab inside it.', 4],
+  ['How does Playwright wait?', 'Before a click, it waits until the element is visible, still, enabled and not covered. Checks such as <code>await expect(locator).toHaveText()</code> retry until they pass or time out.', 5],
+  ['Which locators do you prefer?', '<code>getByRole</code> first, then label, placeholder or text, because users see those. Test IDs when nothing visible is reliable. I avoid long CSS and XPath.', 5],
+  ['Why use page objects?', 'Locators and actions for a page live in one class. Tests read like steps, and a UI change is fixed in one place.', 6],
+  ['What is a fixture?', 'It prepares what a test needs, hands it over with <code>use()</code>, and cleans up afterwards. It is created only when a test asks for it.', 7],
+  ['Test scope or worker scope?', 'Test scope is new for every test, so tests stay separate. Worker scope is shared by a worker’s tests, for slow, read-only things such as an API token.', 7],
+  ['How do you avoid logging in every time?', 'A setup project logs in once and saves <code>storageState</code>. Every test starts with its own copy of that login.', 8],
+  ['How do you run one test with different data?', 'I loop over a list, often from JSON, and create one test per item. Each has its own result, retry and trace.', 9],
+  ['How does parallel running work?', 'Workers are separate processes, not threads. Each has its own browser and runs one test at a time. Shards split tests across machines.', 11],
+  ['How do you fix a flaky test?', 'Read the trace, repeat it with <code>--repeat-each</code>, then fix the cause: a check that does not wait, or shared data. Retries only hide it.', 5],
+];
+const MIX = [
+  ['Worker or shard', 'A process on one machine, or a part of the tests on another machine'],
+  ['retries or --last-failed', 'Automatic in the same run, or a new run you start after a fix'],
+  ['newContext() or page.context()', 'Creates a new session, or returns the one you are in'],
+  ['test.use or beforeEach', 'Settings before the page exists, or steps after it opens'],
+  ['Hook or fixture', 'A step for one group, or reusable setup with clean-up'],
+  ['skip, fixme or fail', 'Does not apply, needs fixing, or runs and is expected to fail'],
+  ['Trace or UI Mode', 'Study a failure afterwards, or explore tests on your machine'],
+  ['expect.poll or toPass', 'Retries one value, or retries a whole block'],
+];
+function quick() {
+  app.innerHTML = `<h1>Ten answers to know before you walk in</h1>
+  <p class="lead">Say each answer aloud in your own words. Open the chapter if you need more.</p>
+  <div class="quick">${QUICK.map(([q, a, n]) => `<div><b>${q}</b><p>${a} <a href="#learn/${n}">Chapter ${n}</a></p></div>`).join('')}</div>
+  <h2>Easy to mix up</h2>
+  <dl class="mix">${MIX.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+  <h2>Shape of a good answer</h2>
+  <p>Say <b>what it is</b>, then <b>why it helps</b>, then give <b>an example from your project</b>.</p>
+  <p class="row"><a class="btn main" style="text-decoration:none" href="#cards">Practise with flashcards</a></p>`;
+}
+
+/* ---------- Flashcards ---------- */
+const KEY = 'playwright-prep-known';
+let known = new Set();
+try { known = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch { /* storage is blocked: progress lasts for this visit */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch { /* same */ } };
+const filter = { level: '', chapter: '' };
+let deck = [], at = 0, open = false;
+const matches = () => ALL.filter((x) => (!filter.level || x.level === filter.level) && (!filter.chapter || x.chapter.n === +filter.chapter));
+function deal() { deck = matches().filter((x) => !known.has(x.id)); at = 0; open = false; }
+function cards() {
+  const total = matches(), done = total.filter((x) => known.has(x.id)).length, card = deck[at];
+  const option = (v, t, now) => `<option value="${v}" ${String(now) === String(v) ? 'selected' : ''}>${t}</option>`;
+  app.innerHTML = `<h1>Flashcards</h1>
+  <p class="lead">Answer aloud, then check. Cards you know leave the pile, and your progress is saved in this browser.</p>
+  <div class="row">
+    <select id="level" aria-label="Level">${option('', 'All levels', filter.level)}${['beginner', 'intermediate', 'senior', 'practice'].map((l) => option(l, l[0].toUpperCase() + l.slice(1), filter.level)).join('')}</select>
+    <select id="chapter" aria-label="Chapter">${option('', 'All chapters', filter.chapter)}${CHAPTERS.filter((c) => c.items.length).map((c) => option(c.n, `${c.n}. ${c.title}`, filter.chapter)).join('')}</select>
+    <button class="btn" id="shuffle">Shuffle</button><button class="btn" id="reset">Start over</button>
+  </div>
+  <div class="bar"><i style="width:${total.length ? (done / total.length) * 100 : 0}%"></i></div>
+  <div class="meta">${done} of ${total.length} known</div>
+  ${card ? `<article class="card">
+      <span class="level ${card.level}">${card.level[0].toUpperCase() + card.level.slice(1)}, chapter ${card.chapter.n}</span>
+      <h2>${card.q}</h2>${open ? `<div class="answer">${card.a}</div>` : '<p class="try">Say your answer first.</p>'}</article>
+    <div class="row">${open ? '<button class="btn main" id="yes">I knew it</button><button class="btn" id="no">Show it again later</button>' : '<button class="btn main" id="show">Show answer</button><button class="btn" id="no">Skip</button>'}</div>
+    <p class="meta">Keys: Space shows the answer, 1 is “I knew it”, 2 moves on.</p>`
+    : `<article class="card"><p class="try">${total.length ? 'You know every card in this pile. Choose another chapter, or start over.' : 'No cards match. This chapter has none at that level.'}</p></article>`}`;
+  $('#level').onchange = (e) => { filter.level = e.target.value; deal(); cards(); };
+  $('#chapter').onchange = (e) => { filter.chapter = e.target.value; deal(); cards(); };
+  $('#shuffle').onclick = () => { for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } at = 0; open = false; cards(); };
+  $('#reset').onclick = () => { total.forEach((x) => known.delete(x.id)); save(); deal(); cards(); };
+  const act = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
+  act('#show', () => { open = true; cards(); $('#yes').focus({ preventScroll: true }); });
+  act('#yes', () => { known.add(card.id); save(); deck.splice(at, 1); if (at >= deck.length) at = 0; next(); });
+  act('#no', () => { at = (at + 1) % deck.length; next(); });
+  function next() { open = false; cards(); $('#show')?.focus({ preventScroll: true }); }
+}
+
+/* ---------- Watch: items move between steps. [x%, y%, state] ---------- */
+const SCENES = [
+  { name: 'Browser, context, page', items: [['b', 'browser', 96, 92, 1], ['c1', 'context: Asha', 43, 70, 1], ['c2', 'context: Ben', 43, 70, 1], ['p1', 'page (tab 1)', 34], ['p2', 'page (tab 2)', 34], ['p3', 'page', 34], ['k1', 'Asha’s login', 34], ['k2', 'Ben’s login', 34]],
+    steps: [
+      ['The browser starts', 'It is slow to start, so all the tests in one worker share it.', { b: [50, 50, 'go'], c1: [26, 57, 'off'], c2: [74, 57, 'off'], p1: [26, 47, 'off'], p2: [26, 63, 'off'], p3: [74, 47, 'off'], k1: [26, 81, 'off'], k2: [74, 81, 'off'] }],
+      ['A context opens', 'It is one user’s own session, like an incognito window.', { b: [50, 50, ''], c1: [26, 57, 'go'] }],
+      ['A page opens inside it', 'This is the tab where your test clicks and types.', { c1: [26, 57, ''], p1: [26, 47, 'go'] }],
+      ['A second tab shares the login', 'Both tabs are in the same context, so they share cookies.', { p2: [26, 63, 'go'], k1: [26, 81, 'ok'] }],
+      ['Another user needs another context', 'Ben has his own cookies. Asha’s login does not reach him.', { p1: [26, 47, ''], p2: [26, 63, ''], c2: [74, 57, 'go'], p3: [74, 47, 'go'], k2: [74, 81, 'ok'] }]] },
+  { name: 'How a fixture works', items: [['f', 'Fixture', 46, 90, 1], ['t', 'Your test', 46, 90, 1], ['ask', 'I need loginPage', 32], ['o', 'loginPage', 28], ['w', 'waiting at use()', 34], ['r', 'test steps run', 34], ['z', 'clean up', 28]],
+    steps: [
+      ['Your test asks by name', 'Writing { loginPage } is the request.', { f: [26, 50, ''], t: [74, 50, ''], ask: [74, 30, 'go'], o: [26, 50, 'off'], w: [26, 72, 'off'], r: [74, 72, 'off'], z: [26, 72, 'off'] }],
+      ['The fixture gets it ready', 'This is the code before use().', { ask: [26, 30, 'dim'], o: [26, 50, 'go'] }],
+      ['use() hands it over', 'The object goes to your test.', { ask: [26, 30, 'off'], o: [74, 50, 'ok'] }],
+      ['Your test runs', 'The fixture waits at use() until the test ends.', { r: [74, 72, 'go'], w: [26, 72, 'go'] }],
+      ['The fixture cleans up', 'Code after use() runs even when a check fails.', { r: [74, 72, 'dim'], o: [74, 50, 'dim'], w: [26, 72, 'off'], z: [26, 50, 'ok'] }]] },
+  { name: 'Log in once', items: [['s', 'setup test', 24], ['f', 'saved login file', 26], ['a', 'test 1', 22], ['b', 'test 2', 22], ['c', 'test 3', 22], ['x', 'copy', 16], ['y', 'copy', 16], ['z', 'copy', 16]],
+    steps: [
+      ['Setup runs first', 'It types the username and password, once.', { s: [15, 50, 'go'], f: [49, 50, 'off'], a: [84, 14, 'dim'], b: [84, 45, 'dim'], c: [84, 76, 'dim'], x: [49, 50, 'off'], y: [49, 50, 'off'], z: [49, 50, 'off'] }],
+      ['It saves the login', 'Cookies and local storage go into one file: storageState.', { s: [15, 50, 'ok'], f: [49, 50, 'go'] }],
+      ['Every test gets a copy', 'Each new context loads the file before the test starts.', { s: [15, 50, 'dim'], x: [84, 26, 'go'], y: [84, 57, 'go'], z: [84, 88, 'go'] }],
+      ['Tests start logged in', 'There is no login screen, so the whole run is faster.', { a: [84, 14, 'ok'], b: [84, 45, 'ok'], c: [84, 76, 'ok'] }],
+      ['Copies are separate', 'If test 2 clears its cookies, tests 1 and 3 stay logged in.', { y: [84, 57, 'off'], b: [84, 45, 'bad'] }]] },
+  { name: 'Parallel workers', items: [['w1', 'worker 1', 36, 27, 1], ['w2', 'worker 2', 36, 27, 1], ['w3', 'worker 3', 36, 27, 1], ['t1', 'test 1', 19], ['t2', 'test 2', 19], ['t3', 'test 3', 19], ['t4', 'test 4', 19], ['t5', 'test 5', 19]],
+    steps: [
+      ['Tests wait in a queue', 'Each worker is a separate process with its own browser.', { w1: [50, 18, ''], w2: [50, 50, ''], w3: [50, 82, ''], t1: [13, 14, ''], t2: [13, 32, ''], t3: [13, 50, ''], t4: [13, 68, ''], t5: [13, 86, ''] }],
+      ['Each worker takes one', 'Three workers run three tests at the same time.', { t1: [50, 21, 'go'], t2: [50, 53, 'go'], t3: [50, 85, 'go'] }],
+      ['A free worker takes the next', 'Test 1 finished first, so worker 1 starts test 4.', { t1: [87, 14, 'ok'], t4: [50, 21, 'go'] }],
+      ['A test fails', 'Playwright closes that worker, so nothing broken is left behind.', { t2: [87, 32, 'bad'], w2: [50, 50, 'bad'] }],
+      ['A new worker replaces it', 'It starts clean and continues with test 5.', { w2: [50, 50, 'go'], t5: [50, 53, 'go'], t3: [87, 50, 'ok'] }],
+      ['All done', 'Workers share no memory, but they can still clash over data on the server.', { w2: [50, 50, ''], t4: [87, 68, 'ok'], t5: [87, 86, 'ok'] }]] },
+  { name: 'Waiting before a click', items: [['c', 'click()', 24], ['g', 'the page', 52, 90, 1], ['b', 'Login', 26], ['v', 'visible?', 24], ['s', 'still?', 24], ['e', 'enabled?', 24]],
+    steps: [
+      ['You ask for a click', 'The button is not on the page yet. Playwright does not fail; it waits.', { c: [17, 18, 'go'], g: [71, 50, ''], b: [58, 78, 'off'], v: [17, 42, 'dim'], s: [17, 60, 'dim'], e: [17, 78, 'dim'] }],
+      ['The button appears', 'It is visible now, but it is still sliding in.', { b: [62, 70, 'dim'], v: [17, 42, 'ok'] }],
+      ['It stops moving', 'Clicking a moving button could miss it.', { b: [71, 50, 'dim'], s: [17, 60, 'ok'] }],
+      ['It becomes enabled', 'Now every check passes.', { b: [71, 50, 'go'], e: [17, 78, 'ok'] }],
+      ['Now it clicks', 'No fixed wait was needed. It took only as long as the page did.', { c: [17, 18, 'ok'], b: [71, 50, 'ok'] }]] },
+  { name: 'Shards and blob reports', items: [['m1', 'machine 1', 34, 40, 1], ['m2', 'machine 2', 34, 40, 1], ['a', '50 tests', 24], ['b', '50 tests', 24], ['x', 'blob 1', 18], ['y', 'blob 2', 18], ['r', 'HTML report', 24]],
+    steps: [
+      ['You have 100 tests', 'One machine would run them all and take longer.', { m1: [20, 26, 'off'], m2: [20, 74, 'off'], a: [20, 43, 'go'], b: [20, 57, 'go'], x: [20, 29, 'off'], y: [20, 77, 'off'], r: [84, 50, 'off'] }],
+      ['Shards split them', 'Each machine runs only its own part.', { m1: [20, 26, ''], m2: [20, 74, ''], a: [20, 29, 'go'], b: [20, 77, 'go'] }],
+      ['Each machine saves a blob', 'A blob is raw results. It knows only about its own tests.', { a: [20, 29, 'ok'], b: [20, 77, 'ok'], x: [52, 29, 'go'], y: [52, 77, 'go'] }],
+      ['The blobs are merged', 'merge-reports joins them into one report for people to read.', { x: [58, 42, 'dim'], y: [58, 58, 'dim'], r: [84, 50, 'ok'] }]] },
+];
+let scene = 0, step = 0, timer = null;
+const stop = () => { clearInterval(timer); timer = null; };
+function watch() {
+  stop(); step = 0;
+  const s = SCENES[scene];
+  app.innerHTML = `<h1>Watch how it works</h1><p class="lead">Six short animations. Press Play, or go one step at a time.</p>
+  <div class="scenes">${SCENES.map((x, i) => `<button class="btn" data-i="${i}" aria-pressed="${i === scene}">${x.name}</button>`).join('')}</div>
+  <div class="stage" aria-hidden="true">${s.items.map(([id, label, w, h, box]) => `<div class="it" data-id="${id}" ${box ? 'data-box' : ''} style="width:${w}%;${h ? `height:${h}%` : ''}">${label}</div>`).join('')}</div>
+  <p class="caption" aria-live="polite"></p>
+  <div class="row"><button class="btn main" id="play">Play</button><button class="btn" id="back">Back</button><button class="btn" id="next">Next</button><span class="meta" id="count"></span></div>`;
+  app.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { scene = +b.dataset.i; watch(); app.querySelector(`[data-i="${scene}"]`).focus({ preventScroll: true }); }; });
+  $('#next').onclick = () => { stop(); step = Math.min(step + 1, s.steps.length - 1); draw(); };
+  $('#back').onclick = () => { stop(); step = Math.max(step - 1, 0); draw(); };
+  $('#play').onclick = () => {
+    if (timer) { stop(); return draw(); }
+    if (step === s.steps.length - 1) step = 0;
+    timer = setInterval(() => { step++; if (step >= s.steps.length - 1) stop(); draw(); }, 3200);
+    draw();
+  };
+  draw();
+}
+function draw() {
+  const s = SCENES[scene], state = {};
+  for (let i = 0; i <= step; i++) Object.assign(state, s.steps[i][2]);
+  for (const [id, [x, y, c]] of Object.entries(state)) {
+    const el = $(`[data-id="${id}"]`);
+    el.style.left = x + '%'; el.style.top = y + '%';
+    el.className = `it ${'box' in el.dataset ? 'box' : ''} ${c}`;
+  }
+  $('.caption').innerHTML = `<b></b><span></span>`;
+  $('.caption b').textContent = s.steps[step][0]; $('.caption span').textContent = s.steps[step][1];
+  $('#count').textContent = `Step ${step + 1} of ${s.steps.length}`;
+  $('#play').textContent = timer ? 'Pause' : step === s.steps.length - 1 ? 'Play again' : 'Play';
+  $('#back').disabled = step === 0; $('#next').disabled = step === s.steps.length - 1;
+}
+
+/* ---------- Learn ---------- */
+const plain = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.toLowerCase(); };
+let index = null;
+const qa = (x, extra = '') => `<details class="q"><summary>${x.q}<span class="level ${x.level}">${x.level[0].toUpperCase() + x.level.slice(1)}${extra}</span></summary><div>${x.a}</div></details>`;
+function learn(n) {
+  const c = CHAPTERS.find((x) => x.n === n) || CHAPTERS[0];
+  app.innerHTML = `<input type="search" class="search" placeholder="Search all {{COUNT}} questions" aria-label="Search all questions">
+  <div class="learn"><nav class="toc" aria-label="Chapters">${CHAPTERS.map((x) => `<a href="#learn/${x.n}" ${x === c ? 'aria-current="page"' : ''}>${x.n}. ${x.title}</a>`).join('')}</nav>
+  <div><select class="pick" aria-label="Chapter">${CHAPTERS.map((x) => `<option value="${x.n}" ${x === c ? 'selected' : ''}>${x.n}. ${x.title}</option>`).join('')}</select><div id="body"></div></div></div>`;
+  const chapter = () => { $('#body').innerHTML = `<h1>${c.title}</h1>${c.intro}${c.items.length ? '<h2>Questions</h2>' : ''}${c.items.map((x) => qa(x)).join('')}`; };
+  $('.pick').onchange = (e) => { location.hash = `learn/${e.target.value}`; };
+  $('.search').oninput = (e) => {
+    const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return chapter();
+    index ??= ALL.map((x) => ({ x, q: plain(x.q), t: plain(x.q + ' ' + x.a) }));
+    const hits = index.filter((r) => words.every((w) => r.t.includes(w))).sort((a, b) => words.every((w) => b.q.includes(w)) - words.every((w) => a.q.includes(w)));
+    $('#body').innerHTML = `<p class="meta">${hits.length} ${hits.length === 1 ? 'question' : 'questions'} found</p>${hits.map((r) => qa(r.x, `, chapter ${r.x.chapter.n}`)).join('') || '<p>Try a shorter word, such as “fixture” or “wait”.</p>'}`;
+  };
+  chapter();
+}
+
+/* ---------- Pages ---------- */
+function route() {
+  stop();
+  const [view, n] = (location.hash.slice(1) || 'quick').split('/');
+  const pages = { quick, cards: () => { deal(); cards(); }, watch, learn: () => learn(Number(n) || 1) };
+  (pages[view] || quick)();
+  document.querySelectorAll('header nav a').forEach((a) => (a.hash === `#${pages[view] ? view : 'quick'}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+addEventListener('keydown', (e) => {
+  if (!location.hash.startsWith('#cards') || e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName) && e.key === ' ') return;
+  if (e.target.tagName === 'SELECT') return;
+  const id = { ' ': '#show', 1: '#yes', 2: '#no' }[e.key];
+  if (id && $(id)) { e.preventDefault(); $(id).click(); }
+});
+route();
+</script>
+</body>
+</html>

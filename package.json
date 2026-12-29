@@ -12,12 +12,14 @@
     "ui-mode": "playwright test --ui",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint tests"
+    "lint": "eslint tests",
+    "site": "node site/build.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
+    "marked": "^18.4.5",
     "typescript": "~6.0",
     "typescript-eslint": "^8.77.0"
   }

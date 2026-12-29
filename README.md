@@ -105,4 +105,6 @@ Playwright keeps a persistent connection to the browser, with auto-waiting, cont
 
 ## Interview notes
 
+Interactive version: open `docs/index.html` (quick answers, flashcards, animations). After editing the notes, run `npm run site` to update it.
+
 Questions and answers by topic: [notes/README.md](notes/README.md)
