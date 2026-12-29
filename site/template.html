@@ -6,8 +6,8 @@
 <title>Playwright interview prep</title>
 <meta name="description" content="Playwright and TypeScript: quick answers, flashcards and animated explanations.">
 <style>
-:root{color-scheme:light dark;--bg:#eef2f1;--panel:#fff;--ink:#14211f;--soft:#4c5f5b;--line:#c9d5d2;--brand:#0b6e5a;--brand-ink:#fff;--tint:#d9ebe6;--warn:#8a5200;--bad:#b3261e;--code:#f3f6f5;--str:#0a5f8a;--key:#8b2c6b}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1716;--panel:#182321;--ink:#e6efed;--soft:#a3b5b1;--line:#30413d;--brand:#5fd0b3;--brand-ink:#06231c;--tint:#1f3a34;--warn:#f0b45c;--bad:#ff8a80;--code:#111b19;--str:#83c9f0;--key:#eba1cf}}
+:root{color-scheme:light dark;--bg:#eef2f1;--panel:#fff;--ink:#14211f;--soft:#4c5f5b;--line:#c9d5d2;--brand:#0b6e5a;--brand-ink:#fff;--tint:#d9ebe6;--warn:#8a5200;--bad:#b3261e;--code:#f3f6f5;--str:#0a5f8a;--key:#8b2c6b;--stage:#e6eeec;--dot:#c3d2ce}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1716;--panel:#182321;--ink:#e6efed;--soft:#a3b5b1;--line:#30413d;--brand:#5fd0b3;--brand-ink:#06231c;--tint:#1f3a34;--warn:#f0b45c;--bad:#ff8a80;--code:#111b19;--str:#83c9f0;--key:#eba1cf;--stage:#111c1a;--dot:#2b3b37}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--brand)}
@@ -42,33 +42,91 @@ th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1p
 blockquote{margin:14px 0;padding:10px 16px;background:var(--tint);border-radius:9px}blockquote p{margin:0}
 
 /* Quick look */
-.quick{display:grid;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.quick>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:4px 28px;padding:17px 20px;border-bottom:1px solid var(--line)}
-.quick>div:last-child{border:0}.quick b{line-height:1.4}.quick p{margin:0}
-.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 40px;margin:0}
-.mix div{padding:11px 0;border-bottom:1px solid var(--line)}.mix dt{font-weight:700}.mix dd{margin:0;color:var(--soft)}
+.hooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hook{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px 20px;display:flex;flex-direction:column}
+.hook .ask{color:var(--soft);font-weight:600;font-size:.95rem;margin:0}
+.hook h2{font-size:clamp(1.45rem,3.2vw,1.85rem);line-height:1.15;letter-spacing:-.02em;margin:4px 0 10px;color:var(--brand)}
+.hook p{margin:0 0 14px}.hook pre{margin:auto 0 12px;padding:10px 13px}
+.hook>a{font-size:.92rem;font-weight:600}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.pair div{padding:15px 17px}.pair div+div{background:var(--tint)}
+.pair b{display:block;overflow-wrap:anywhere;line-height:1.3;margin-bottom:4px}.pair span{font-size:.95rem;line-height:1.45;display:block}
 
 /* Flashcards */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px clamp(18px,4vw,38px);margin:18px 0;min-height:300px;display:flex;flex-direction:column}
-.card h2{font-size:clamp(1.25rem,3.4vw,1.65rem);margin:10px 0 16px;text-wrap:balance}
-.card .answer{border-top:1px solid var(--line);padding-top:6px;animation:rise .25s ease-out}
-.card .try{color:var(--soft);margin:auto 0}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}}
-.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin:16px 0 6px}.bar i{display:block;height:100%;background:var(--brand);transition:width .3s}
-.meta{color:var(--soft);font-size:.92rem}
+.decks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;padding:9px 14px;min-height:44px;font-weight:600;color:var(--soft);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.seg button:focus-visible{outline-offset:-4px}
+.play{max-width:720px;margin:0 auto}
+.count{display:flex;justify-content:space-between;color:var(--soft);font-size:.95rem;font-weight:600}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 26px}.bar i{display:block;height:100%;background:var(--brand);transition:width .4s}
+.pile{position:relative;height:clamp(350px,54vh,470px);perspective:1600px;margin-bottom:34px}
+.pile:before,.pile:after{content:"";position:absolute;inset:0;background:var(--panel);border:1px solid var(--line);border-radius:22px}
+.pile:before{transform:translateY(20px) scaleX(.92)}.pile:after{transform:translateY(10px) scaleX(.96)}
+.pile.last:before,.pile.last:after{display:none}
+.flip{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1);cursor:pointer;animation:deal .3s ease-out}
+.flip.open{transform:rotateY(180deg);cursor:default}
+@keyframes deal{from{opacity:0;translate:0 14px}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;box-shadow:0 10px 26px rgb(10 40 34/.1)}
+.front{padding:26px 30px;text-align:center}
+.front h2{margin:auto 0;font-size:clamp(1.4rem,4vw,2.05rem);line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
+.front .hint{color:var(--soft);margin:0;font-size:.95rem}
+.back{transform:rotateY(180deg);padding:0;overflow:hidden;border:2px solid var(--brand)}
+.back .again{background:var(--tint);padding:14px 26px;font-weight:700;line-height:1.35}
+.back .text{padding:6px 26px 18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;font-size:1.08rem}.back .text>*{flex:none;max-width:100%}.back .text>:first-child{margin-top:auto}.back .text>:last-child{margin-bottom:auto}.back .again code{background:var(--panel)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice .btn{min-height:56px;font-size:1.05rem}.choice .wide{grid-column:1/-1}
+.choice .later{border:2px solid var(--warn);color:var(--warn)}
+.keys{text-align:center}.meta{color:var(--soft);font-size:.92rem}
+.done{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:60px 24px}
+@media(hover:none){.keys{display:none}}
 
-/* Animations */
-.scenes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.scenes .btn[aria-pressed=true]{background:var(--tint);border-color:var(--brand)}
-.stage{position:relative;height:350px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.it{position:absolute;transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.3,.8,.3,1),top .7s cubic-bezier(.3,.8,.3,1),opacity .4s,background-color .4s,border-color .4s,color .4s;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:6px 4px;text-align:center;font-size:clamp(.7rem,2.4vw,.88rem);font-weight:650;line-height:1.25}
-.it.box{background:transparent;border:1.5px dashed var(--soft);padding-top:7px;color:var(--soft);border-radius:13px}
-.it.off{opacity:0}.it.dim{opacity:.4}
-.it.go{background:var(--tint);border-color:var(--brand);color:var(--ink)}
-.it.ok{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.it.bad{background:var(--panel);border-color:var(--bad);color:var(--bad)}
-.caption{min-height:5.2em;margin:16px 0 10px;font-size:1.08rem;max-width:66ch}
-.caption b{display:block}
+/* Watch */
+.scenes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.scenes button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:13px;font-weight:650;font-size:.93rem;line-height:1.25;cursor:pointer}
+.scenes button:hover{border-color:var(--brand)}
+.scenes button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.scenes svg{width:24px;height:24px}
+.theatre{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stage{position:relative;height:450px;overflow:hidden;background:var(--stage) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/22px 22px}
+.stage svg.arrows{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.arrows path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:7 6;animation:march .7s linear infinite}
+.arrows marker path{fill:var(--ink);stroke:none;animation:none}
+@keyframes march{to{stroke-dashoffset:-13}}
+.it{position:absolute;transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.4,.1,.2,1),top .8s cubic-bezier(.4,.1,.2,1),opacity .4s,filter .4s;z-index:4;--c:var(--gray)}
+.it.off{opacity:0}.it.dim{opacity:.35}
+.blue{--c:#2b62c9!important}.green{--c:#0b7a5e!important}.amber{--c:#a35a00!important}.violet{--c:#7046bd!important}.gray{--c:#566b66!important}
+.win{z-index:1;border:2px solid var(--c);border-radius:13px;background:var(--panel);overflow:hidden}
+.win.outer{z-index:0}.win>b{display:flex;align-items:center;gap:7px;height:30px;padding:0 10px;background:var(--c);color:#fff;font-size:.84rem;white-space:nowrap}
+.win>b:before{content:"";flex:none;width:7px;height:7px;border-radius:9px;background:#fff;box-shadow:11px 0 #fff,22px 0 #fff;margin-right:22px;opacity:.75}
+.win.go{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 28%,transparent)}
+.win.bad{--c:#b3261e!important}
+.tile{width:72px;text-align:center;font-size:.8rem;font-weight:700;line-height:1.2}
+.tile i{position:relative;display:grid;place-items:center;width:50px;height:50px;margin:0 auto 4px;border-radius:14px;background:var(--c);color:#fff;font-style:normal;transition:background-color .4s}
+.tile svg{width:27px;height:27px}
+.tile.go i{animation:pulse 1.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent)}100%{box-shadow:0 0 0 13px transparent}}
+.tile.ok i:after,.tile.bad i:after{content:"✓";position:absolute;right:-7px;top:-7px;width:22px;height:22px;border-radius:50%;background:#0b7a5e;border:2px solid var(--panel);font-size:.72rem;display:grid;place-items:center}
+.tile.bad{--c:#b3261e!important}.tile.bad i:after{content:"✕";background:#b3261e}
+.say{background:var(--ink);color:var(--panel);border-radius:12px;padding:8px 13px;font-weight:650;font-size:.86rem;white-space:nowrap}
+.fake{background:var(--c);color:#fff;border-radius:9px;padding:12px 28px;font-weight:700}
+.fake.ok{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 35%,transparent)}
+.cursor{z-index:6;color:var(--ink)}.cursor svg{width:34px;height:34px;fill:var(--panel)}
+.story{list-style:none;margin:0;padding:12px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px;overflow-y:auto;height:450px}
+.story button{display:grid;grid-template-columns:28px 1fr;gap:0 10px;width:100%;text-align:left;border:0;background:none;border-radius:11px;padding:10px;cursor:pointer;line-height:1.35}
+.story em{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-size:.8rem;font-weight:700;color:var(--soft)}
+.story b{font-size:.97rem;padding-top:2px}.story span{display:none;grid-column:2;color:var(--ink);font-size:.93rem;line-height:1.5;margin-top:4px}
+.story .past em{background:var(--tint);border-color:var(--brand);color:var(--ink)}
+.story .now button{background:var(--tint)}.story .now em{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.story .now span{display:block}
+.controls{display:flex;align-items:center;gap:10px;margin-top:16px}
+.controls .main{min-width:124px}
+@media(max-width:900px){.scenes{grid-template-columns:repeat(3,minmax(0,1fr))}.theatre{grid-template-columns:minmax(0,1fr)}.story{height:auto;min-height:128px;border-left:0;border-top:1px solid var(--line)}.story li:not(.now){display:none}}
+@media(max-width:760px){.hooks,.pairs{grid-template-columns:minmax(0,1fr)}.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}.scenes button{flex-direction:row;align-items:center;padding:10px 12px}.scenes svg{flex:none}
+  .seg{width:100%}.seg button{flex:1;padding:9px 4px;font-size:.88rem}.decks{gap:8px;margin-bottom:16px}.decks select{flex:1;min-width:0;width:0}.decks .btn{padding:9px 11px;font-size:.92rem}.bar{margin-bottom:18px}.pile{height:min(350px,48vh)}.theatre{scroll-margin-top:112px}.stage{height:420px}.front{padding:22px 20px}.back .again{padding:13px 18px}.back .text{padding:4px 18px 16px}.controls .btn{flex:1;padding:9px 6px;min-width:0}
+  .win>b{padding:0 7px;font-size:.76rem}.win:not(.outer)>b:before{display:none}.tile{width:62px;font-size:.74rem}.tile i{width:44px;height:44px}.say{font-size:.74rem;padding:7px 9px}.fake{padding:11px 18px}}
 
 /* Learn */
 .learn{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
@@ -104,38 +162,36 @@ const ALL = CHAPTERS.flatMap((c) => c.items.map((x) => ({ ...x, chapter: c })));
 const app = document.getElementById('app');
 const $ = (s) => app.querySelector(s);
 
-/* ---------- Quick look ---------- */
+/* ---------- Quick look: question, memory hook, answer, code, chapter ---------- */
 const QUICK = [
-  ['What are browser, context and page?', 'The browser is the running app. A context is one user’s separate session, like an incognito window. A page is one tab inside it.', 4],
-  ['How does Playwright wait?', 'Before a click, it waits until the element is visible, still, enabled and not covered. Checks such as <code>await expect(locator).toHaveText()</code> retry until they pass or time out.', 5],
-  ['Which locators do you prefer?', '<code>getByRole</code> first, then label, placeholder or text, because users see those. Test IDs when nothing visible is reliable. I avoid long CSS and XPath.', 5],
-  ['Why use page objects?', 'Locators and actions for a page live in one class. Tests read like steps, and a UI change is fixed in one place.', 6],
-  ['What is a fixture?', 'It prepares what a test needs, hands it over with <code>use()</code>, and cleans up afterwards. It is created only when a test asks for it.', 7],
-  ['Test scope or worker scope?', 'Test scope is new for every test, so tests stay separate. Worker scope is shared by a worker’s tests, for slow, read-only things such as an API token.', 7],
-  ['How do you avoid logging in every time?', 'A setup project logs in once and saves <code>storageState</code>. Every test starts with its own copy of that login.', 8],
-  ['How do you run one test with different data?', 'I loop over a list, often from JSON, and create one test per item. Each has its own result, retry and trace.', 9],
-  ['How does parallel running work?', 'Workers are separate processes, not threads. Each has its own browser and runs one test at a time. Shards split tests across machines.', 11],
-  ['How do you fix a flaky test?', 'Read the trace, repeat it with <code>--repeat-each</code>, then fix the cause: a check that does not wait, or shared data. Retries only hide it.', 5],
+  ['What are browser, context and page?', 'Building, flat, room', 'The <b>browser</b> is the running app. A <b>context</b> is one user’s separate session. A <b>page</b> is one tab inside it.', 'browser → context → page', 4],
+  ['How does Playwright wait?', 'It checks, then clicks', 'Before a click, the element must be <b>visible, still, enabled and not covered</b>. Assertions retry until they pass.', 'await expect(message).toBeVisible();', 5],
+  ['Which locators do you prefer?', 'What the user sees', '<b>Role</b> first, then label or text. <b>Test IDs</b> when nothing visible is reliable. I avoid long CSS and XPath.', "page.getByRole('button', { name: 'Login' })", 5],
+  ['Why use page objects?', 'One page, one class', 'Tests read like steps, and a UI change is <b>fixed in one place</b>.', 'await loginPage.login(user);', 6],
+  ['What is a fixture?', 'Prepare, lend, clean up', 'It gets something ready, hands it over with <b>use()</b>, and cleans up. It is created <b>only when a test asks</b>.', 'await use(loginPage);', 7],
+  ['Test scope or worker scope?', 'Your own, or shared', '<b>Test</b> scope is new for every test. <b>Worker</b> scope is shared, for slow, read-only things such as an API token.', "{ scope: 'worker' }", 7],
+  ['How do you avoid logging in every time?', 'One ticket, many rides', 'A setup project <b>logs in once</b> and saves the session. Every test starts with <b>its own copy</b>.', "use: { storageState: '.auth/user.json' }", 8],
+  ['How do you run one test with different data?', 'One test, many rows', 'I loop over a list and create <b>one test per row</b>. Each has its own result, retry and trace.', 'for (const row of rows) test(row.name, …)', 9],
+  ['How does parallel running work?', 'Processes, not threads', 'Each <b>worker</b> has its own browser and runs one test at a time. <b>Shards</b> split tests across machines.', '--workers=4 --shard=1/2', 11],
+  ['How do you fix a flaky test?', 'Trace, repeat, fix', 'Usually a check that <b>does not wait</b>, or <b>shared data</b>. Retries only hide the problem.', '--repeat-each=20', 5],
 ];
-const MIX = [
-  ['Worker or shard', 'A process on one machine, or a part of the tests on another machine'],
-  ['retries or --last-failed', 'Automatic in the same run, or a new run you start after a fix'],
-  ['newContext() or page.context()', 'Creates a new session, or returns the one you are in'],
-  ['test.use or beforeEach', 'Settings before the page exists, or steps after it opens'],
-  ['Hook or fixture', 'A step for one group, or reusable setup with clean-up'],
-  ['skip, fixme or fail', 'Does not apply, needs fixing, or runs and is expected to fail'],
-  ['Trace or UI Mode', 'Study a failure afterwards, or explore tests on your machine'],
-  ['expect.poll or toPass', 'Retries one value, or retries a whole block'],
+const PAIRS = [
+  ['Worker', 'A process on one machine', 'Shard', 'Part of the tests, on another machine'],
+  ['retries', 'Automatic, in the same run', '--last-failed', 'A new run that you start after a fix'],
+  ['newContext()', 'Creates a new session', 'page.context()', 'Returns the session you are in'],
+  ['test.use', 'Settings, before the page exists', 'beforeEach', 'Steps, after the page opens'],
+  ['Hook', 'A step for one group of tests', 'Fixture', 'Reusable setup with clean-up'],
+  ['fixme', 'Does not run; it needs fixing', 'fail', 'Runs, and is expected to fail'],
+  ['UI Mode', 'Explore tests on your machine', 'Trace', 'Study a failure after it happened'],
+  ['expect.poll', 'Retries one value', 'toPass', 'Retries a whole block'],
 ];
+const text = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function quick() {
   app.innerHTML = `<h1>Ten answers to know before you walk in</h1>
-  <p class="lead">Say each answer aloud in your own words. Open the chapter if you need more.</p>
-  <div class="quick">${QUICK.map(([q, a, n]) => `<div><b>${q}</b><p>${a} <a href="#learn/${n}">Chapter ${n}</a></p></div>`).join('')}</div>
+  <p class="lead">Remember the green phrase, and the rest of the answer follows.</p>
+  <div class="hooks">${QUICK.map(([q, hook, a, code, n]) => `<section class="hook"><p class="ask">${q}</p><h2>${hook}</h2><p>${a}</p><pre tabindex="0"><code>${text(code)}</code></pre><a href="#learn/${n}">Read chapter ${n}</a></section>`).join('')}</div>
   <h2>Easy to mix up</h2>
-  <dl class="mix">${MIX.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
-  <h2>Shape of a good answer</h2>
-  <p>Say <b>what it is</b>, then <b>why it helps</b>, then give <b>an example from your project</b>.</p>
-  <p class="row"><a class="btn main" style="text-decoration:none" href="#cards">Practise with flashcards</a></p>`;
+  <div class="pairs">${PAIRS.map(([a, x, b, y]) => `<div class="pair"><div><b>${a}</b><span>${x}</span></div><div><b>${b}</b><span>${y}</span></div></div>`).join('')}</div>`;
 }
 
 /* ---------- Q&A: the interview question list, by topic ---------- */
@@ -162,118 +218,159 @@ let known = new Set();
 try { known = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch { /* storage is blocked: progress lasts for this visit */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch { /* same */ } };
 const filter = { level: '', chapter: '' };
-let deck = [], at = 0, open = false;
+let deck = [];
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const matches = () => ALL.filter((x) => (!filter.level || x.level === filter.level) && (!filter.chapter || x.chapter.n === +filter.chapter));
-function deal() { deck = matches().filter((x) => !known.has(x.id)); at = 0; open = false; }
+function deal() { deck = matches().filter((x) => !known.has(x.id)); }
 function cards() {
-  const total = matches(), done = total.filter((x) => known.has(x.id)).length, card = deck[at];
-  const option = (v, t, now) => `<option value="${v}" ${String(now) === String(v) ? 'selected' : ''}>${t}</option>`;
-  app.innerHTML = `<h1>Flashcards</h1>
-  <p class="lead">Answer aloud, then check. Cards you know leave the pile, and your progress is saved in this browser.</p>
-  <div class="row">
-    <select id="level" aria-label="Level">${option('', 'All levels', filter.level)}${['beginner', 'intermediate', 'senior', 'practice'].map((l) => option(l, l[0].toUpperCase() + l.slice(1), filter.level)).join('')}</select>
-    <select id="chapter" aria-label="Chapter">${option('', 'All chapters', filter.chapter)}${CHAPTERS.filter((c) => c.items.length).map((c) => option(c.n, `${c.n}. ${c.title}`, filter.chapter)).join('')}</select>
-    <button class="btn" id="shuffle">Shuffle</button><button class="btn" id="reset">Start over</button>
-  </div>
-  <div class="bar"><i style="width:${total.length ? (done / total.length) * 100 : 0}%"></i></div>
-  <div class="meta">${done} of ${total.length} known</div>
-  ${card ? `<article class="card">
-      <span class="level ${card.level}">${card.level[0].toUpperCase() + card.level.slice(1)}, chapter ${card.chapter.n}</span>
-      <h2>${card.q}</h2>${open ? `<div class="answer">${card.a}</div>` : '<p class="try">Say your answer first.</p>'}</article>
-    <div class="row">${open ? '<button class="btn main" id="yes">I knew it</button><button class="btn" id="no">Show it again later</button>' : '<button class="btn main" id="show">Show answer</button><button class="btn" id="no">Skip</button>'}</div>
-    <p class="meta">Keys: Space shows the answer, 1 is “I knew it”, 2 moves on.</p>`
-    : `<article class="card"><p class="try">${total.length ? 'You know every card in this pile. Choose another chapter, or start over.' : 'No cards match. This chapter has none at that level.'}</p></article>`}`;
-  $('#level').onchange = (e) => { filter.level = e.target.value; deal(); cards(); };
+  const total = matches(), done = total.filter((x) => known.has(x.id)).length, card = deck[0];
+  const levels = [['', 'All'], ['beginner', 'Beginner'], ['intermediate', 'Middle'], ['senior', 'Senior'], ['practice', 'Practice']];
+  app.innerHTML = `<div class="decks">
+    <div class="seg" role="group" aria-label="Level">${levels.map(([v, t]) => `<button data-level="${v}" aria-pressed="${v === filter.level}">${t}</button>`).join('')}</div>
+    <select id="chapter" aria-label="Chapter"><option value="">All chapters</option>${CHAPTERS.filter((c) => c.items.length).map((c) => `<option value="${c.n}" ${+filter.chapter === c.n ? 'selected' : ''}>${c.n}. ${c.title}</option>`).join('')}</select>
+    <button class="btn" id="shuffle">Shuffle</button><button class="btn" id="reset">Start over</button></div>
+  <div class="play"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Flashcards</h1>
+    <div class="count"><span>${done} known</span><span>${deck.length} left</span></div>
+    <div class="bar"><i style="width:${total.length ? (done / total.length) * 100 : 0}%"></i></div>
+    ${card ? `<div class="pile ${deck.length === 1 ? 'last' : ''}"><div class="flip">
+        <div class="face front"><span class="level ${card.level}">${cap(card.level)}, chapter ${card.chapter.n}</span><h2>${card.q}</h2><p class="hint">Say your answer, then turn the card</p></div>
+        <div class="face back" inert><div class="again">${card.q}</div><div class="text" tabindex="0">${card.a}</div></div></div></div>
+      <div class="choice"></div><p class="meta keys">Space turns the card. 1 is “I knew it”. 2 is “Again later”.</p>`
+    : `<div class="done"><h2 style="margin-top:0">${total.length ? 'You know every card here' : 'No cards at this level'}</h2><p>${total.length ? 'Choose another chapter or level, or press Start over to repeat these.' : 'Choose another level or chapter.'}</p></div>`}</div>`;
+  app.querySelectorAll('[data-level]').forEach((b) => { b.onclick = () => { filter.level = b.dataset.level; deal(); cards(); $(`[data-level="${filter.level}"]`).focus({ preventScroll: true }); }; });
   $('#chapter').onchange = (e) => { filter.chapter = e.target.value; deal(); cards(); };
-  $('#shuffle').onclick = () => { for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } at = 0; open = false; cards(); };
+  $('#shuffle').onclick = () => { for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } cards(); };
   $('#reset').onclick = () => { total.forEach((x) => known.delete(x.id)); save(); deal(); cards(); };
-  const act = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
-  act('#show', () => { open = true; cards(); $('#yes').focus({ preventScroll: true }); });
-  act('#yes', () => { known.add(card.id); save(); deck.splice(at, 1); if (at >= deck.length) at = 0; next(); });
-  act('#no', () => { at = (at + 1) % deck.length; next(); });
-  function next() { open = false; cards(); $('#show')?.focus({ preventScroll: true }); }
+  if (!card) return;
+  const next = () => { cards(); $('#show')?.focus({ preventScroll: true }); };
+  const later = () => { deck.push(deck.shift()); next(); };
+  const turn = () => {
+    if ($('.flip').classList.contains('open')) return;
+    $('.flip').classList.add('open'); $('.front').inert = true; $('.back').inert = false;
+    $('.choice').innerHTML = '<button class="btn later" id="no">Again later</button><button class="btn main" id="yes">I knew it</button>';
+    $('#no').onclick = later;
+    $('#yes').onclick = () => { known.add(card.id); save(); deck.shift(); next(); };
+    $('#yes').focus({ preventScroll: true });
+  };
+  $('.choice').innerHTML = '<button class="btn main wide" id="show">Show answer</button>';
+  $('#show').onclick = turn; $('.flip').onclick = turn;
 }
 
-/* ---------- Watch: items move between steps. [x%, y%, state] ---------- */
+/* ---------- Watch ----------
+   items: id: [kind, label, colour, icon or [width%, height%]]
+   steps: [title, text, { id: [x%, y%, state] }, [[from, to] arrows]]. Positions carry over between steps. */
+const I = Object.fromEntries(Object.entries({
+  tab: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9.5h18"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3"/>',
+  box: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>',
+  wait: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
+  clean: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.500 11v5m3-5v5"/>',
+  file: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6m-6 4h6"/>',
+  test: '<path d="m8 8-4 4 4 4m8-8 4 4-4 4M13.500 6l-3 12"/>',
+  eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+  still: '<path d="M9 5v14m6-14v14"/>',
+  on: '<path d="M12 3v8M7 6.500a8 8 0 1 0 10 0"/>',
+  chart: '<path d="M4 20V4m0 16h16M9 16v-5m4 5V8m4 8v-3"/>',
+  many: '<rect x="4" y="3" width="16" height="4.500" rx="1"/><rect x="4" y="9.750" width="16" height="4.500" rx="1"/><rect x="4" y="16.500" width="16" height="4.500" rx="1"/>',
+  hand: '<path d="M5 3.500 19 12l-6.300 1.500L9.500 19z"/>',
+}).map(([k, v]) => [k, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>`]));
+const Q = [10, 30, 50, 70, 90];
 const SCENES = [
-  { name: 'Browser, context, page', items: [['b', 'browser', 96, 92, 1], ['c1', 'context: Asha', 43, 70, 1], ['c2', 'context: Ben', 43, 70, 1], ['p1', 'page (tab 1)', 34], ['p2', 'page (tab 2)', 34], ['p3', 'page', 34], ['k1', 'Asha’s login', 34], ['k2', 'Ben’s login', 34]],
+  { name: 'Browser, context, page', icon: 'tab', items: { b: ['win', 'Browser', 'gray', [95, 93, 'outer']], a: ['win', 'Asha', 'blue', [42, 72]], c: ['win', 'Ben', 'amber', [42, 72]], p1: ['tile', 'Tab 1', 'blue', 'tab'], p2: ['tile', 'Tab 2', 'blue', 'tab'], p3: ['tile', 'Tab 1', 'amber', 'tab'], k1: ['tile', 'Asha’s login', 'blue', 'key'], k2: ['tile', 'Ben’s login', 'amber', 'key'] },
     steps: [
-      ['The browser starts', 'It is slow to start, so all the tests in one worker share it.', { b: [50, 50, 'go'], c1: [26, 57, 'off'], c2: [74, 57, 'off'], p1: [26, 47, 'off'], p2: [26, 63, 'off'], p3: [74, 47, 'off'], k1: [26, 81, 'off'], k2: [74, 81, 'off'] }],
-      ['A context opens', 'It is one user’s own session, like an incognito window.', { b: [50, 50, ''], c1: [26, 57, 'go'] }],
-      ['A page opens inside it', 'This is the tab where your test clicks and types.', { c1: [26, 57, ''], p1: [26, 47, 'go'] }],
-      ['A second tab shares the login', 'Both tabs are in the same context, so they share cookies.', { p2: [26, 63, 'go'], k1: [26, 81, 'ok'] }],
-      ['Another user needs another context', 'Ben has his own cookies. Asha’s login does not reach him.', { p1: [26, 47, ''], p2: [26, 63, ''], c2: [74, 57, 'go'], p3: [74, 47, 'go'], k2: [74, 81, 'ok'] }]] },
-  { name: 'How a fixture works', items: [['f', 'Fixture', 46, 90, 1], ['t', 'Your test', 46, 90, 1], ['ask', 'I need loginPage', 32], ['o', 'loginPage', 28], ['w', 'waiting at use()', 34], ['r', 'test steps run', 34], ['z', 'clean up', 28]],
+      ['The browser starts', 'Starting it is slow, so all the tests in one worker share it.', { b: [50, 50, 'go'], a: [26.5, 55, 'off'], c: [73.5, 55, 'off'], p1: [16.5, 46, 'off'], p2: [36.5, 46, 'off'], p3: [73.5, 46, 'off'], k1: [26.5, 74, 'off'], k2: [73.5, 74, 'off'] }],
+      ['Asha gets a context', 'A context is one user’s own session, like an incognito window.', { b: [50, 50, ''], a: [26.5, 55, 'go'] }],
+      ['She opens a page', 'A page is one tab. This is where a test clicks and types.', { a: [26.5, 55, ''], p1: [16.5, 46, 'go'] }],
+      ['A second tab shares her login', 'Both tabs are in the same context, so they use the same cookies.', { p1: [16.5, 46, ''], p2: [36.5, 46, 'go'], k1: [26.5, 74, 'ok'] }, [['k1', 'p1'], ['k1', 'p2']]],
+      ['Ben needs his own context', 'His cookies are separate. Asha’s login never reaches him.', { p2: [36.5, 46, ''], c: [73.5, 55, 'go'], p3: [73.5, 46, ''], k2: [73.5, 74, 'ok'] }, [['k2', 'p3']]]] },
+  { name: 'How a fixture works', icon: 'box', items: { f: ['win', 'Fixture', 'violet', [43, 88]], t: ['win', 'Your test', 'blue', [43, 88]], ask: ['say', 'I need loginPage'], o: ['tile', 'loginPage', 'green', 'box'], w: ['tile', 'Waiting', 'violet', 'wait'], r: ['tile', 'Test runs', 'blue', 'play'], z: ['tile', 'Clean up', 'violet', 'clean'] },
     steps: [
-      ['Your test asks by name', 'Writing { loginPage } is the request.', { f: [26, 50, ''], t: [74, 50, ''], ask: [74, 30, 'go'], o: [26, 50, 'off'], w: [26, 72, 'off'], r: [74, 72, 'off'], z: [26, 72, 'off'] }],
-      ['The fixture gets it ready', 'This is the code before use().', { ask: [26, 30, 'dim'], o: [26, 50, 'go'] }],
-      ['use() hands it over', 'The object goes to your test.', { ask: [26, 30, 'off'], o: [74, 50, 'ok'] }],
-      ['Your test runs', 'The fixture waits at use() until the test ends.', { r: [74, 72, 'go'], w: [26, 72, 'go'] }],
-      ['The fixture cleans up', 'Code after use() runs even when a check fails.', { r: [74, 72, 'dim'], o: [74, 50, 'dim'], w: [26, 72, 'off'], z: [26, 50, 'ok'] }]] },
-  { name: 'Log in once', items: [['s', 'setup test', 24], ['f', 'saved login file', 26], ['a', 'test 1', 22], ['b', 'test 2', 22], ['c', 'test 3', 22], ['x', 'copy', 16], ['y', 'copy', 16], ['z', 'copy', 16]],
+      ['Your test asks', 'Writing { loginPage } in the test is the request.', { f: [25, 50, ''], t: [75, 50, 'go'], ask: [75, 32, ''], o: [25, 50, 'off'], w: [25, 50, 'off'], r: [75, 76, 'off'], z: [25, 50, 'off'] }, [['ask', 'f']]],
+      ['The fixture prepares it', 'This is the code before use().', { t: [75, 50, ''], f: [25, 50, 'go'], ask: [75, 32, 'off'], o: [25, 50, 'go'] }],
+      ['use() hands it over', 'Now your test has loginPage.', { f: [25, 50, ''], o: [75, 42, 'ok'] }, [['f', 'o']]],
+      ['Your test runs', 'The fixture waits at use() until the test ends.', { t: [75, 50, 'go'], r: [75, 72, 'go'], w: [25, 50, ''] }],
+      ['The fixture cleans up', 'Code after use() runs even when a check in the test fails.', { t: [75, 50, ''], r: [75, 72, 'dim'], o: [75, 42, 'dim'], w: [25, 50, 'off'], f: [25, 50, 'go'], z: [25, 50, 'ok'] }]] },
+  { name: 'Log in once', icon: 'key', items: { s: ['tile', 'Setup test', 'violet', 'play'], f: ['tile', 'Saved login', 'green', 'file'], a: ['tile', 'Test 1', 'blue', 'test'], b: ['tile', 'Test 2', 'blue', 'test'], c: ['tile', 'Test 3', 'blue', 'test'], x: ['tile', 'Copy', 'green', 'key'], y: ['tile', 'Copy', 'green', 'key'], z: ['tile', 'Copy', 'green', 'key'] },
     steps: [
-      ['Setup runs first', 'It types the username and password, once.', { s: [15, 50, 'go'], f: [49, 50, 'off'], a: [84, 14, 'dim'], b: [84, 45, 'dim'], c: [84, 76, 'dim'], x: [49, 50, 'off'], y: [49, 50, 'off'], z: [49, 50, 'off'] }],
-      ['It saves the login', 'Cookies and local storage go into one file: storageState.', { s: [15, 50, 'ok'], f: [49, 50, 'go'] }],
-      ['Every test gets a copy', 'Each new context loads the file before the test starts.', { s: [15, 50, 'dim'], x: [84, 26, 'go'], y: [84, 57, 'go'], z: [84, 88, 'go'] }],
-      ['Tests start logged in', 'There is no login screen, so the whole run is faster.', { a: [84, 14, 'ok'], b: [84, 45, 'ok'], c: [84, 76, 'ok'] }],
-      ['Copies are separate', 'If test 2 clears its cookies, tests 1 and 3 stay logged in.', { y: [84, 57, 'off'], b: [84, 45, 'bad'] }]] },
-  { name: 'Parallel workers', items: [['w1', 'worker 1', 36, 27, 1], ['w2', 'worker 2', 36, 27, 1], ['w3', 'worker 3', 36, 27, 1], ['t1', 'test 1', 19], ['t2', 'test 2', 19], ['t3', 'test 3', 19], ['t4', 'test 4', 19], ['t5', 'test 5', 19]],
+      ['Setup logs in', 'It types the username and password, once for the whole run.', { s: [13, 50, 'go'], f: [40, 50, 'off'], a: [88, 18, 'dim'], b: [88, 50, 'dim'], c: [88, 82, 'dim'], x: [40, 50, 'off'], y: [40, 50, 'off'], z: [40, 50, 'off'] }],
+      ['It saves the login', 'Cookies and local storage go into one file. This is storageState.', { s: [13, 50, 'ok'], f: [40, 50, 'go'] }, [['s', 'f']]],
+      ['Every test gets a copy', 'Each new context loads the file before its test starts.', { s: [13, 50, 'dim'], f: [40, 50, ''], x: [67, 18, 'go'], y: [67, 50, 'go'], z: [67, 82, 'go'] }, [['f', 'x'], ['f', 'y'], ['f', 'z']]],
+      ['Tests start logged in', 'No login page, so the whole run is faster.', { x: [67, 18, ''], y: [67, 50, ''], z: [67, 82, ''], a: [88, 18, 'ok'], b: [88, 50, 'ok'], c: [88, 82, 'ok'] }],
+      ['The copies are separate', 'If Test 2 clears its cookies, only Test 2 is logged out.', { y: [67, 50, 'bad'], b: [88, 50, 'dim'] }]] },
+  { name: 'Parallel workers', icon: 'many', items: { w1: ['win', 'Worker 1', 'gray', [34, 29]], w2: ['win', 'Worker 2', 'gray', [34, 29]], w3: ['win', 'Worker 3', 'gray', [34, 29]], ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`t${n}`, ['tile', `Test ${n}`, 'blue', 'test']])) },
     steps: [
-      ['Tests wait in a queue', 'Each worker is a separate process with its own browser.', { w1: [50, 18, ''], w2: [50, 50, ''], w3: [50, 82, ''], t1: [13, 14, ''], t2: [13, 32, ''], t3: [13, 50, ''], t4: [13, 68, ''], t5: [13, 86, ''] }],
-      ['Each worker takes one', 'Three workers run three tests at the same time.', { t1: [50, 21, 'go'], t2: [50, 53, 'go'], t3: [50, 85, 'go'] }],
-      ['A free worker takes the next', 'Test 1 finished first, so worker 1 starts test 4.', { t1: [87, 14, 'ok'], t4: [50, 21, 'go'] }],
-      ['A test fails', 'Playwright closes that worker, so nothing broken is left behind.', { t2: [87, 32, 'bad'], w2: [50, 50, 'bad'] }],
-      ['A new worker replaces it', 'It starts clean and continues with test 5.', { w2: [50, 50, 'go'], t5: [50, 53, 'go'], t3: [87, 50, 'ok'] }],
-      ['All done', 'Workers share no memory, but they can still clash over data on the server.', { w2: [50, 50, ''], t4: [87, 68, 'ok'], t5: [87, 86, 'ok'] }]] },
-  { name: 'Waiting before a click', items: [['c', 'click()', 24], ['g', 'the page', 52, 90, 1], ['b', 'Login', 26], ['v', 'visible?', 24], ['s', 'still?', 24], ['e', 'enabled?', 24]],
+      ['Five tests are waiting', 'Each worker is a separate process with its own browser.', { w1: [50, 17, ''], w2: [50, 50, ''], w3: [50, 83, ''], ...Object.fromEntries(Q.map((y, i) => [`t${i + 1}`, [12, y, '']])) }],
+      ['Each worker takes one', 'Three workers run three tests at the same time.', { t1: [50, 20, 'go'], t2: [50, 53, 'go'], t3: [50, 86, 'go'] }],
+      ['Free workers take the next', 'Test 1 finished first, so Worker 1 starts Test 4.', { t1: [88, Q[0], 'ok'], t4: [50, 20, 'go'] }],
+      ['Test 2 fails', 'Playwright closes its worker, so nothing broken is left behind.', { t2: [88, Q[1], 'bad'], w2: [50, 50, 'bad'] }],
+      ['A new worker takes over', 'It starts clean and runs Test 5.', { w2: [50, 50, 'go'], t5: [50, 53, 'go'], t3: [88, Q[2], 'ok'] }],
+      ['All finished', 'Workers share no memory, but they can still clash over data on the server.', { w2: [50, 50, ''], t4: [88, Q[3], 'ok'], t5: [88, Q[4], 'ok'] }]] },
+  { name: 'Waiting before a click', icon: 'wait', items: { v: ['tile', 'Visible?', 'gray', 'eye'], s: ['tile', 'Still?', 'gray', 'still'], e: ['tile', 'Enabled?', 'gray', 'on'], g: ['win', 'Your website', 'blue', [60, 86]], b: ['fake', 'Login', 'green'], m: ['cursor', '', '', 'hand'] },
     steps: [
-      ['You ask for a click', 'The button is not on the page yet. Playwright does not fail; it waits.', { c: [17, 18, 'go'], g: [71, 50, ''], b: [58, 78, 'off'], v: [17, 42, 'dim'], s: [17, 60, 'dim'], e: [17, 78, 'dim'] }],
-      ['The button appears', 'It is visible now, but it is still sliding in.', { b: [62, 70, 'dim'], v: [17, 42, 'ok'] }],
-      ['It stops moving', 'Clicking a moving button could miss it.', { b: [71, 50, 'dim'], s: [17, 60, 'ok'] }],
-      ['It becomes enabled', 'Now every check passes.', { b: [71, 50, 'go'], e: [17, 78, 'ok'] }],
-      ['Now it clicks', 'No fixed wait was needed. It took only as long as the page did.', { c: [17, 18, 'ok'], b: [71, 50, 'ok'] }]] },
-  { name: 'Shards and blob reports', items: [['m1', 'machine 1', 34, 40, 1], ['m2', 'machine 2', 34, 40, 1], ['a', '50 tests', 24], ['b', '50 tests', 24], ['x', 'blob 1', 18], ['y', 'blob 2', 18], ['r', 'HTML report', 24]],
+      ['Your test calls click()', 'The button is not there yet. Playwright does not fail. It waits.', { v: [14, 20, 'dim'], s: [14, 50, 'dim'], e: [14, 80, 'dim'], g: [64, 50, ''], b: [50, 74, 'off'], m: [82, 78, ''] }],
+      ['The button appears', 'It is visible, but it is still sliding into place.', { b: [54, 62, 'dim'], v: [14, 20, 'ok'] }],
+      ['It stops moving', 'Clicking a moving button could miss it.', { b: [64, 46, 'dim'], s: [14, 50, 'ok'] }],
+      ['It becomes enabled', 'Every check has passed. Playwright also checks that nothing covers it.', { b: [64, 46, ''], e: [14, 80, 'ok'] }],
+      ['Now it clicks', 'There was no fixed wait. It took only as long as the page needed.', { m: [68, 52, ''], b: [64, 46, 'ok'] }]] },
+  { name: 'Shards and reports', icon: 'chart', items: { m1: ['win', 'Machine 1', 'blue', [32, 40]], m2: ['win', 'Machine 2', 'amber', [32, 40]], a: ['tile', '50 tests', 'blue', 'test'], b: ['tile', '50 tests', 'amber', 'test'], x: ['tile', 'Blob 1', 'blue', 'file'], y: ['tile', 'Blob 2', 'amber', 'file'], r: ['tile', 'One report', 'green', 'chart'] },
     steps: [
-      ['You have 100 tests', 'One machine would run them all and take longer.', { m1: [20, 26, 'off'], m2: [20, 74, 'off'], a: [20, 43, 'go'], b: [20, 57, 'go'], x: [20, 29, 'off'], y: [20, 77, 'off'], r: [84, 50, 'off'] }],
-      ['Shards split them', 'Each machine runs only its own part.', { m1: [20, 26, ''], m2: [20, 74, ''], a: [20, 29, 'go'], b: [20, 77, 'go'] }],
-      ['Each machine saves a blob', 'A blob is raw results. It knows only about its own tests.', { a: [20, 29, 'ok'], b: [20, 77, 'ok'], x: [52, 29, 'go'], y: [52, 77, 'go'] }],
-      ['The blobs are merged', 'merge-reports joins them into one report for people to read.', { x: [58, 42, 'dim'], y: [58, 58, 'dim'], r: [84, 50, 'ok'] }]] },
+      ['You have 100 tests', 'On one machine, they all wait for the same workers.', { m1: [21, 26, 'off'], m2: [21, 74, 'off'], a: [21, 38, ''], b: [21, 62, ''], x: [21, 29, 'off'], y: [21, 77, 'off'], r: [87, 50, 'off'] }],
+      ['Shards split them', 'Each machine runs only its own half.', { m1: [21, 26, 'go'], m2: [21, 74, 'go'], a: [21, 29, 'go'], b: [21, 77, 'go'] }],
+      ['Each machine saves a blob', 'A blob is raw results. It knows only about its own tests.', { m1: [21, 26, ''], m2: [21, 74, ''], a: [21, 29, 'ok'], b: [21, 77, 'ok'], x: [55, 26, 'go'], y: [55, 74, 'go'] }, [['m1', 'x'], ['m2', 'y']]],
+      ['The blobs become one report', 'merge-reports joins them into an HTML report that people can read.', { x: [55, 26, ''], y: [55, 74, ''], r: [87, 50, 'ok'] }, [['x', 'r'], ['y', 'r']]]] },
 ];
 let scene = 0, step = 0, timer = null;
 const stop = () => { clearInterval(timer); timer = null; };
+const item = (id, [kind, label, colour, extra]) => {
+  const size = kind === 'win' ? `style="width:${extra[0]}%;height:${extra[1]}%"` : '';
+  const inside = { win: `<b>${label}</b>`, tile: `<i>${I[extra]}</i>${label}`, cursor: I[extra] }[kind] ?? label;
+  return `<div class="it ${kind} ${colour ?? ''} ${kind === 'win' ? extra[2] ?? '' : ''} off" data-id="${id}" ${size}>${inside}</div>`;
+};
+function start() {
+  if (step === SCENES[scene].steps.length - 1) step = 0;
+  clearInterval(timer);
+  timer = setInterval(() => { step++; if (step >= SCENES[scene].steps.length - 1) stop(); draw(); }, 3400);
+  draw();
+}
 function watch() {
   stop(); step = 0;
   const s = SCENES[scene];
-  app.innerHTML = `<h1>Watch how it works</h1><p class="lead">Six short animations. Press Play, or go one step at a time.</p>
-  <div class="scenes">${SCENES.map((x, i) => `<button class="btn" data-i="${i}" aria-pressed="${i === scene}">${x.name}</button>`).join('')}</div>
-  <div class="stage" aria-hidden="true">${s.items.map(([id, label, w, h, box]) => `<div class="it" data-id="${id}" ${box ? 'data-box' : ''} style="width:${w}%;${h ? `height:${h}%` : ''}">${label}</div>`).join('')}</div>
-  <p class="caption" aria-live="polite"></p>
-  <div class="row"><button class="btn main" id="play">Play</button><button class="btn" id="back">Back</button><button class="btn" id="next">Next</button><span class="meta" id="count"></span></div>`;
-  app.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { scene = +b.dataset.i; watch(); app.querySelector(`[data-i="${scene}"]`).focus({ preventScroll: true }); }; });
+  app.innerHTML = `<h1>See how it works</h1><p class="lead">Choose a topic, then press Play or open any step.</p>
+  <div class="scenes">${SCENES.map((x, i) => `<button data-i="${i}" aria-pressed="${i === scene}">${I[x.icon]}${x.name}</button>`).join('')}</div>
+  <div class="theatre"><div class="stage" aria-hidden="true"><svg class="arrows"><defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z"/></marker></defs><g></g></svg>${Object.entries(s.items).map(([id, x]) => item(id, x)).join('')}</div>
+  <ol class="story" aria-live="polite">${s.steps.map(([t, d], i) => `<li><button data-step="${i}"><em>${i + 1}</em><b></b><span></span></button></li>`).join('')}</ol></div>
+  <div class="controls"><button class="btn main" id="play">Play</button><button class="btn" id="back">Back</button><button class="btn" id="next">Next</button><span class="meta" id="count"></span></div>`;
+  app.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { scene = +b.dataset.i; watch(); $(`[data-i="${scene}"]`).focus({ preventScroll: true }); if (innerWidth <= 760) $('.theatre').scrollIntoView(); start(); }; });
+  app.querySelectorAll('[data-step]').forEach((b) => { const [t, d] = s.steps[b.dataset.step]; b.querySelector('b').textContent = t; b.querySelector('span').textContent = d; b.onclick = () => { stop(); step = +b.dataset.step; draw(); }; });
   $('#next').onclick = () => { stop(); step = Math.min(step + 1, s.steps.length - 1); draw(); };
   $('#back').onclick = () => { stop(); step = Math.max(step - 1, 0); draw(); };
-  $('#play').onclick = () => {
-    if (timer) { stop(); return draw(); }
-    if (step === s.steps.length - 1) step = 0;
-    timer = setInterval(() => { step++; if (step >= s.steps.length - 1) stop(); draw(); }, 3200);
-    draw();
-  };
+  $('#play').onclick = () => { if (timer) { stop(); draw(); } else start(); };
   draw();
 }
+let where = {};
 function draw() {
-  const s = SCENES[scene], state = {};
-  for (let i = 0; i <= step; i++) Object.assign(state, s.steps[i][2]);
-  for (const [id, [x, y, c]] of Object.entries(state)) {
+  const s = SCENES[scene]; where = {};
+  for (let i = 0; i <= step; i++) Object.assign(where, s.steps[i][2]);
+  for (const [id, [x, y, state]] of Object.entries(where)) {
     const el = $(`[data-id="${id}"]`);
-    el.style.left = x + '%'; el.style.top = y + '%';
-    el.className = `it ${'box' in el.dataset ? 'box' : ''} ${c}`;
+    el.style.left = `${x}%`; el.style.top = `${y}%`;
+    el.classList.remove('off', 'dim', 'go', 'ok', 'bad'); if (state) el.classList.add(state);
   }
-  $('.caption').innerHTML = `<b></b><span></span>`;
-  $('.caption b').textContent = s.steps[step][0]; $('.caption span').textContent = s.steps[step][1];
-  $('#count').textContent = `Step ${step + 1} of ${s.steps.length}`;
+  arrows();
+  app.querySelectorAll('.story li').forEach((li, i) => { li.className = i < step ? 'past' : i === step ? 'now' : ''; li.firstChild.toggleAttribute('aria-current', i === step); });
+  $('#count').textContent = `${step + 1} of ${s.steps.length}`;
   $('#play').textContent = timer ? 'Pause' : step === s.steps.length - 1 ? 'Play again' : 'Play';
   $('#back').disabled = step === 0; $('#next').disabled = step === s.steps.length - 1;
 }
+/* An arrow runs from the edge of one item to the edge of the other, at their final positions. */
+function arrows() {
+  const stage = $('.stage'); if (!stage) return;
+  const box = (id) => { const el = $(`[data-id="${id}"]`), [x, y] = where[id]; return { x: x / 100 * stage.clientWidth, y: y / 100 * stage.clientHeight, w: el.offsetWidth / 2 + 5, h: el.offsetHeight / 2 + 5 }; };
+  const edge = (a, b) => { const dx = b.x - a.x, dy = b.y - a.y, k = Math.min(a.w / Math.abs(dx || 1e-6), a.h / Math.abs(dy || 1e-6)); return [a.x + dx * k, a.y + dy * k]; };
+  $('.arrows g').innerHTML = (SCENES[scene].steps[step][3] || []).map(([f, t]) => { const a = box(f), b = box(t); return `<path marker-end="url(#tip)" d="M${edge(a, b)} L${edge(b, a)}"/>`; }).join('');
+}
+addEventListener('resize', arrows);
 
 /* ---------- Learn ---------- */
 const plain = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.toLowerCase(); };
