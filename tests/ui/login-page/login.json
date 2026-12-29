@@ -1,0 +1,22 @@
+[
+  {
+    "name": "locked user",
+    "user": { "username": "locked_out_user", "password": "secret_sauce" },
+    "error": "this user has been locked out"
+  },
+  {
+    "name": "wrong password",
+    "user": { "username": "standard_user", "password": "nope" },
+    "error": "do not match any user"
+  },
+  {
+    "name": "empty username",
+    "user": { "username": "", "password": "x" },
+    "error": "Username is required"
+  },
+  {
+    "name": "empty password",
+    "user": { "username": "standard_user", "password": "" },
+    "error": "Password is required"
+  }
+]

@@ -28,7 +28,7 @@ A test asks for `inventoryPage` -> the fixture builds it -> the page object driv
 
 ## Read the code in this order
 
-1. `tests/ui/login.spec.ts` then `src/pages/LoginPage.ts`: the POM basics
+1. `tests/ui/login-page/login.spec.ts` then `src/pages/LoginPage.ts`: the POM basics
 2. `src/fixtures/ui.ts`: how page objects reach tests
 3. `playwright.config.ts` and `tests/setup/auth.setup.ts`: projects and login reuse
 4. `src/pages/InventoryPage.ts`: locator filtering
@@ -45,7 +45,7 @@ A test asks for `inventoryPage` -> the fixture builds it -> the page object driv
 | Custom matcher | `src/fixtures/ui.ts` |
 | Login once (storageState, project dependencies) | `tests/setup/auth.setup.ts`, config |
 | Locator filtering, strict mode, soft assertions, `expect.poll` | `tests/ui/inventory.spec.ts` |
-| Data-driven tests, `test.use` | `tests/ui/login.spec.ts` |
+| Data-driven tests (`test.each`), `test.use` | `src/fixtures/ui.ts`, `tests/ui/login-page/login.spec.ts` |
 | Tags, `test.step` | `tests/ui/checkout.spec.ts` |
 | Mocking, changing and awaiting responses | `tests/ui/network.spec.ts` |
 | Tabs, iframes, dialogs, upload, download, contexts | `tests/ui/browser-features.spec.ts` |

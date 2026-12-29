@@ -1,4 +1,11 @@
-import { test as base, expect as baseExpect, type Locator } from '@playwright/test';
+import {
+  test as base,
+  expect as baseExpect,
+  type Locator,
+  type TestDetails,
+  type TestInfo,
+  type TestType,
+} from '@playwright/test';
 import { LoginPage } from '@pages/LoginPage';
 import { InventoryPage } from '@pages/InventoryPage';
 import { CartPage } from '@pages/CartPage';
@@ -14,7 +21,7 @@ type UiFixtures = {
   consoleErrors: void;
 };
 
-export const test = base.extend<UiFixtures>({
+const uiTest = base.extend<UiFixtures>({
   // Lazy: a page object is built only when a test asks for it by name
   loginPage: async ({ page }, use) => use(new LoginPage(page)),
   inventoryPage: async ({ page }, use) => use(new InventoryPage(page)),
@@ -42,6 +49,57 @@ export const test = base.extend<UiFixtures>({
     },
     { auto: true },
   ],
+});
+
+// Every fixture a UI test can ask for: page, loginPage, inventoryPage...
+type AllFixtures = typeof uiTest extends TestType<infer T, infer W> ? T & W : never;
+type Row = { name: string; locale?: string };
+
+type EachBody<T> = (fixtures: AllFixtures & { data: T }, testInfo: TestInfo) => Promise<void> | void;
+
+// Same shapes as Playwright's test(), with the rows added at the end
+type Each = {
+  <T extends Row>(title: string, body: EachBody<T>, rows: readonly T[]): void;
+  <T extends Row>(title: string, details: TestDetails, body: EachBody<T>, rows: readonly T[]): void;
+};
+
+/**
+ * Creates one test for each row, like Examples in Cucumber. The test reads its row from `data`.
+ * `name` must be unique. Add `locale` to run a row in another browser language.
+ * Reports show this file as the test's location, so run these tests with -g "title".
+ */
+function createEach(mode?: 'only' | 'skip' | 'fixme' | 'fail'): Each {
+  return <T extends Row>(
+    title: string,
+    ...args: [EachBody<T>, readonly T[]] | [TestDetails, EachBody<T>, readonly T[]]
+  ) => {
+    // Details (tag, annotation) are optional, so there are 2 or 3 more arguments
+    const [details, body, rows] = args.length === 3 ? args : [{}, ...args];
+
+    for (const row of rows) {
+      const rowTest = uiTest.extend<{ data: T }>({
+        data: async ({}, use) => {
+          await use(row);
+        },
+        locale: async ({ locale }, use) => {
+          await use(row.locale ?? locale);
+        },
+      });
+      const run = mode ? rowTest[mode] : rowTest; // rowTest.skip, rowTest.only... or plain rowTest
+      // body goes to Playwright unchanged, because it reads the { ... } to see which fixtures to create
+      run(`${title} [${row.name}]`, details, body);
+    }
+  };
+}
+
+/** Playwright's test + our fixtures + test.each, test.each.only, .skip, .fixme and .fail */
+export const test = Object.assign(uiTest, {
+  each: Object.assign(createEach(), {
+    only: createEach('only'),
+    skip: createEach('skip'),
+    fixme: createEach('fixme'),
+    fail: createEach('fail'),
+  }),
 });
 
 /** Custom matcher: await expect(locator).toHavePrice(29.99) */
