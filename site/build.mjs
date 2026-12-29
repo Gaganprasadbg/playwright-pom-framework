@@ -39,7 +39,7 @@ const chapters = readdirSync('notes')
     const firstQuestion = md.search(/^### [🟢🟡🔴]/mu);
     const beforeQuestions = firstQuestion < 0 ? md : md.slice(0, firstQuestion).replace(/## [^\n]*\n\s*$/, '');
     const questions = [...md.matchAll(/^### ([🟢🟡🔴]) (.*)\n([\s\S]*?)(?=^#{2,3} |(?![\s\S]))/gmu)].map((m) => ({
-      level: LEVELS[m[1]], q: marked.parseInline(m[2]), a: html(m[3]),
+      level: LEVELS[m[1]], topic: md.slice(0, m.index).match(/^## .*$/gm)?.at(-1)?.slice(3), q: marked.parseInline(m[2]), a: html(m[3]),
     }));
     const practice = [...md.matchAll(/^\*\*\d+\. (.*)\*\*\n\n<details>.*<\/summary>\n\n([\s\S]*?)\n\n<\/details>/gm)].map((m) => ({
       level: 'practice', q: marked.parseInline(m[1]), a: html(m[2]),
