@@ -1,4 +1,4 @@
-# 13. 45 interview questions
+# 13. Interview questions by topic
 
 **The idea:** each answer explains the topic simply, shows the code, warns you about the common mistake, and ends with a sentence to say in the interview. Try to answer aloud before you open it.
 
@@ -58,6 +58,41 @@ npx playwright install
 **Be fair to Selenium:** since version 4.6, Selenium Manager downloads the right driver for you.
 
 > **Say in the interview:** "There is no driver to manage. Playwright downloads browsers that match its version and connects to them directly, so I do not get driver and browser version problems."
+
+### 🔴 How does Playwright talk to Chromium, Firefox and WebKit?
+**Playwright starts the browser itself and keeps one two-way connection open to it. There is no driver program in between.**
+
+Think of a phone call. Classic Selenium sends a letter for each command and waits for the reply. Playwright stays on the call, so the browser can also speak first: "a new tab opened", "a request was sent".
+
+```
+Your test       await loginButton.click()
+   ↓
+Playwright      turns it into browser commands
+   ↓ ↑          one open connection
+Browser         does it, and sends events back
+```
+
+Each browser speaks its own language (protocol), and Playwright translates your `click()` for each one:
+
+| Browser | Protocol | Which browser is it? |
+|---|---|---|
+| Chromium | CDP, the Chrome DevTools Protocol | Standard build. Installed Chrome and Edge also work |
+| Firefox | Playwright's own, called Juggler | Patched by the Playwright team |
+| WebKit | WebKit's inspector protocol, extended | Patched by the Playwright team |
+
+The patches are why it cannot use your normal Firefox or Safari.
+
+**What happens in one click:**
+
+1. A small script inside the page finds the button.
+2. It checks that the button is visible, still and enabled.
+3. Playwright scrolls to it if needed, and checks that nothing covers it.
+4. It tells the browser to move the mouse there, press and release.
+5. The browser treats it like a real user's click, not a JavaScript `element.click()`.
+
+**Common mistake:** saying "Playwright always uses WebSocket". On the same machine it normally uses a **pipe**, a direct link between two programs. WebSocket is for remote browsers, such as `chromium.connect()`.
+
+> **Say in the interview:** "Playwright launches the browser and keeps one two-way connection open, without a driver. It uses CDP for Chromium, and its own patched builds for Firefox and WebKit, so one API works on all three. Because the browser sends events back, network mocking and new tabs are easy to handle."
 
 ### 🟢 What browsers does Playwright support out of the box?
 **Three browser engines: Chromium, Firefox and WebKit.**
@@ -458,29 +493,48 @@ await expect(page.getByTestId('cart-count')).toHaveText('1');   // the user sees
 ### 🟢 How does auto-waiting work?
 **Before an action, Playwright checks that the element is ready. If not, it tries again until it is, or until time runs out.**
 
-Think of a lift. You do not count to 10 and walk in. You go in when the door is open.
+Think of a lift. You do not count to 10 and walk in. You wait until the door is open, then go in straight away.
 
-Before a click, the element must be:
+```
+find → check → not ready? → find again → check → ready → click
+```
+
+It finds the element again on each try, so it still works if the page redraws.
 
 | Check | Meaning |
 |---|---|
 | Visible | It has a size and is not hidden |
-| Stable | It is not moving |
+| Stable | It is not moving: same position for two animation frames |
 | Enabled | It is not `disabled` |
-| Not covered | No loader or popup is on top of it |
+| Not covered | No loader or popup would take the click |
 
-`fill()` needs visible, enabled and editable. `await expect(...)` also waits, by repeating the check.
+**Different actions need different checks:**
 
-**What it cannot know:** whether your application has finished loading its data. So wait for something that the user would see:
+| Action | Visible | Stable | Enabled | Not covered | Editable |
+|---|---|---|---|---|---|
+| `click()`, `check()` | ✅ | ✅ | ✅ | ✅ | |
+| `hover()` | ✅ | ✅ | | ✅ | |
+| `fill()` | ✅ | | ✅ | | ✅ |
+
+**Assertions wait too.** An action waits for the element to be ready. `await expect(...)` repeats the check until the result is correct.
+
+**What does not wait:** `isVisible()`, `count()` and `all()` answer for this moment only.
+
+```ts
+expect(await page.getByText('Saved').isVisible()).toBe(true);    // ❌ looks once
+await expect(page.getByText('Saved')).toBeVisible();             // ✅ keeps trying
+```
+
+**What it cannot know:** whether your application has loaded its data. So wait for something that the user would see:
 
 ```ts
 await expect(page.getByText('6 items')).toBeVisible();
 await page.getByRole('button', { name: 'Checkout' }).click();
 ```
 
-**Common mistake:** adding `force: true` when a click fails. It skips these checks and can hide a real bug, such as a popup covering the button.
+**Common mistake:** adding `force: true` when a click fails. It skips checks and can hide a real bug, such as a popup covering the button.
 
-> **Say in the interview:** "Before a click, Playwright checks that the element is visible, stable, enabled and not covered, and it retries until that is true. It does not know when my data is loaded, so I check for something visible first."
+> **Say in the interview:** "Before a click, Playwright checks that the element is visible, stable, enabled and not covered, and it retries until that is true. Assertions with `expect` also retry, but `isVisible()` and `count()` do not. It does not know when my data is loaded, so I check for something visible first."
 
 ### 🔴 What is the difference between `waitForSelector` and `locator.waitFor`?
 **Both wait for an element. `waitForSelector` is the old way, and `locator.waitFor` is the new one.**

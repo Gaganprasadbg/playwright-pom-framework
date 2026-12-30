@@ -39,4 +39,4 @@ Start with 1. Each one is a little harder.
 
 ---
 
-[← Parallel running, CI and Git](11-parallel-and-ci.md) · [All chapters](README.md) · [45 interview questions →](13-interview-questions.md)
+[← Parallel running, CI and Git](11-parallel-and-ci.md) · [All chapters](README.md) · [Interview questions by topic →](13-interview-questions.md)

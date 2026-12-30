@@ -27,7 +27,7 @@ These notes start from zero and end with senior interview questions. Every examp
 | 10 | [New tabs and helper methods](10-tabs-and-utils.md) | Working with several tabs, and our helpers |
 | 11 | [Parallel running, CI and Git](11-parallel-and-ci.md) | Making tests fast and running them on GitHub |
 | 12 | [Interview practice](12-interview-practice.md) | The top questions and hands-on tasks |
-| 13 | [45 interview questions](13-interview-questions.md) | Common questions by topic, with answers and code |
+| 13 | [Interview questions by topic](13-interview-questions.md) | Common questions by topic, with answers and code |
 
 ## Levels
 
