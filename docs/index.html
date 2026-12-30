@@ -42,7 +42,7 @@ th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1p
 blockquote{margin:14px 0;padding:10px 16px;background:var(--tint);border-radius:9px}blockquote p{margin:0}
 
 /* Quick look */
-.repo{margin:0 0 24px}.repo .btn{display:inline-flex;align-items:center;text-decoration:none}
+.repo{margin:0 0 24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.repo .btn{display:inline-flex;align-items:center;text-decoration:none}
 .hooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .hook{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px 20px;display:flex;flex-direction:column}
 .hook .ask{color:var(--soft);font-weight:600;font-size:.95rem;margin:0}
@@ -53,6 +53,8 @@ blockquote{margin:14px 0;padding:10px 16px;background:var(--tint);border-radius:
 .pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
 .pair div{padding:15px 17px}.pair div+div{background:var(--tint)}
 .pair b{display:block;overflow-wrap:anywhere;line-height:1.3;margin-bottom:4px}.pair span{font-size:.95rem;line-height:1.45;display:block}
+
+details.q{scroll-margin-top:112px}
 
 /* Flashcards */
 .decks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
@@ -77,7 +79,7 @@ blockquote{margin:14px 0;padding:10px 16px;background:var(--tint);border-radius:
 .front .hint{color:var(--soft);margin:0;font-size:.95rem}
 .back{transform:rotateY(180deg);padding:0;overflow:hidden;border:2px solid var(--brand)}
 .back .again{background:var(--tint);padding:14px 26px;font-weight:700;line-height:1.35}
-.back .text{padding:6px 26px 18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;font-size:1.08rem}.back .text>*{flex:none;max-width:100%}.back .text>:first-child{margin-top:auto}.back .text>:last-child{margin-bottom:auto}.back .again code{background:var(--panel)}
+.back .text{padding:6px 26px 18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;font-size:1.08rem}.back .text>*{flex:none;max-width:100%}.back .text>:first-child{margin-top:auto!important}.back .text>:last-child{margin-bottom:auto!important}.back .again code{background:var(--panel)}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .choice .btn{min-height:56px;font-size:1.05rem}.choice .wide{grid-column:1/-1}
 .choice .later{border:2px solid var(--warn);color:var(--warn)}
@@ -126,7 +128,7 @@ blockquote{margin:14px 0;padding:10px 16px;background:var(--tint);border-radius:
 .controls .main{min-width:124px}
 @media(max-width:900px){.scenes{grid-template-columns:repeat(3,minmax(0,1fr))}.theatre{grid-template-columns:minmax(0,1fr)}.story{height:auto;min-height:128px;border-left:0;border-top:1px solid var(--line)}.story li:not(.now){display:none}}
 @media(max-width:760px){.hooks,.pairs{grid-template-columns:minmax(0,1fr)}.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}.scenes button{flex-direction:row;align-items:center;padding:10px 12px}.scenes svg{flex:none}
-  .seg{width:100%}.seg button{flex:1;padding:9px 4px;font-size:.88rem}.decks{gap:8px;margin-bottom:16px}.decks select{flex:1;min-width:0;width:0}.decks .btn{padding:9px 11px;font-size:.92rem}.bar{margin-bottom:18px}.pile{height:min(350px,48vh)}.theatre{scroll-margin-top:112px}.stage{height:420px}.front{padding:22px 20px}.back .again{padding:13px 18px}.back .text{padding:4px 18px 16px}.controls .btn{flex:1;padding:9px 6px;min-width:0}
+  .seg{width:100%}.seg button{flex:1;padding:9px 4px;font-size:.88rem}.decks{gap:8px;margin-bottom:16px}.decks select{flex:1;min-width:0;width:0}.decks .btn{padding:9px 11px;font-size:.92rem}.bar{margin-bottom:18px}.pile{height:min(350px,48vh)}.theatre{scroll-margin-top:112px}.stage{height:420px}.front{padding:22px 20px}.back .again{padding:13px 18px}.back .text{padding:2px 18px 10px;font-size:1rem;line-height:1.5}.back .text p{margin-top:10px;margin-bottom:10px}.controls .btn{flex:1;padding:9px 6px;min-width:0}
   .win>b{padding:0 7px;font-size:.76rem}.win:not(.outer)>b:before{display:none}.tile{width:62px;font-size:.74rem}.tile i{width:44px;height:44px}.say{font-size:.74rem;padding:7px 9px}.fake{padding:11px 18px}}
 
 /* Learn */
@@ -141,7 +143,7 @@ details.q>summary .level{display:block;padding-left:1.05em}
 details.q>div{padding:0 18px 10px}
 .search{width:100%;margin-bottom:24px}
 @media(max-width:760px){
-  header .wrap{padding-bottom:6px}nav{width:100%;justify-content:space-between}nav a{padding:9px 6px;font-size:.9rem}.toc a{white-space:normal}
+  header .wrap{padding-bottom:6px}nav{width:100%;justify-content:space-between}header nav{display:flex;justify-content:space-between;gap:0}header nav a{padding:9px 5px;font-size:.84rem}.toc a{white-space:normal}
   .learn{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}.pick{display:block;width:100%;margin-bottom:22px}
   .quick>div{grid-template-columns:minmax(0,1fr)}
 }
@@ -152,7 +154,7 @@ details.q>div{padding:0 18px 10px}
 <header><div class="wrap">
   <span class="logo">Playwright interview prep</span>
   <nav aria-label="Main">
-    <a href="#quick">Quick look</a><a href="#questions">Q&amp;A</a><a href="#cards">Flashcards</a><a href="#watch">Watch</a><a href="#learn">Learn</a>
+    <a href="#learn">Learn</a><a href="#watch">Watch</a><a href="#questions">Q&amp;A</a><a href="#cards">Test yourself</a><a href="#quick">Quick look</a>
   </nav>
 </div></header>
 <main class="wrap" id="app" tabindex="-1"></main>
@@ -190,7 +192,7 @@ const text = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function quick() {
   app.innerHTML = `<h1>Ten answers to know before you walk in</h1>
   <p class="lead">Remember the green phrase, and the rest of the answer follows.</p>
-  <p class="repo"><a class="btn" href="https://github.com/Gaganprasadbg/playwright-pom-framework" target="_blank" rel="noopener">View the framework on GitHub</a></p>
+  <p class="repo"><a class="btn" href="https://github.com/Gaganprasadbg/playwright-pom-framework" target="_blank" rel="noopener">View the framework on GitHub</a><span>New to Playwright? <a href="#learn/1">Start with Learn</a></span></p>
   <div class="hooks">${QUICK.map(([q, hook, a, code, n]) => `<section class="hook"><p class="ask">${q}</p><h2>${hook}</h2><p>${a}</p><pre tabindex="0"><code>${text(code)}</code></pre><a href="#learn/${n}">Read chapter ${n}</a></section>`).join('')}</div>
   <h2>Easy to mix up</h2>
   <div class="pairs">${PAIRS.map(([a, x, b, y]) => `<div class="pair"><div><b>${a}</b><span>${x}</span></div><div><b>${b}</b><span>${y}</span></div></div>`).join('')}</div>`;
@@ -215,6 +217,14 @@ function questions() {
 }
 
 /* ---------- Flashcards ---------- */
+/* Q&A answers are long, so their card shows only the "Say in the interview" sentence and links to the rest. */
+const short = (card) => {
+  const box = document.createElement('div'); box.innerHTML = card.a;
+  const say = box.querySelector('blockquote p');
+  if (card.chapter.n !== 13 || !say) return card.a;
+  say.querySelector('strong')?.remove();
+  return `<p>${say.innerHTML.trim().replace(/^(&quot;|")|(&quot;|")$/g, '')}</p><p><a href="#questions/${card.chapter.items.findIndex((x) => x.q === card.q) + 1}">Read the full explanation</a></p>`;
+};
 const KEY = 'playwright-prep-known';
 let known = new Set();
 try { known = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch { /* storage is blocked: progress lasts for this visit */ }
@@ -231,12 +241,12 @@ function cards() {
     <div class="seg" role="group" aria-label="Level">${levels.map(([v, t]) => `<button data-level="${v}" aria-pressed="${v === filter.level}">${t}</button>`).join('')}</div>
     <select id="chapter" aria-label="Chapter"><option value="">All chapters</option>${CHAPTERS.filter((c) => c.items.length).map((c) => `<option value="${c.n}" ${+filter.chapter === c.n ? 'selected' : ''}>${c.n}. ${c.title}</option>`).join('')}</select>
     <button class="btn" id="shuffle">Shuffle</button><button class="btn" id="reset">Start over</button></div>
-  <div class="play"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Flashcards</h1>
+  <div class="play"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Test yourself</h1>
     <div class="count"><span>${done} known</span><span>${deck.length} left</span></div>
     <div class="bar"><i style="width:${total.length ? (done / total.length) * 100 : 0}%"></i></div>
     ${card ? `<div class="pile ${deck.length === 1 ? 'last' : ''}"><div class="flip">
         <div class="face front"><span class="level ${card.level}">${cap(card.level)}, chapter ${card.chapter.n}</span><h2>${card.q}</h2><p class="hint">Say your answer, then turn the card</p></div>
-        <div class="face back" inert><div class="again">${card.q}</div><div class="text" tabindex="0">${card.a}</div></div></div></div>
+        <div class="face back" inert><div class="again">${card.q}</div><div class="text" tabindex="0">${short(card)}</div></div></div></div>
       <div class="choice"></div><p class="meta keys">Space turns the card. 1 is “I knew it”. 2 is “Again later”.</p>`
     : `<div class="done"><h2 style="margin-top:0">${total.length ? 'You know every card here' : 'No cards at this level'}</h2><p>${total.length ? 'Choose another chapter or level, or press Start over to repeat these.' : 'Choose another level or chapter.'}</p></div>`}</div>`;
   app.querySelectorAll('[data-level]').forEach((b) => { b.onclick = () => { filter.level = b.dataset.level; deal(); cards(); $(`[data-level="${filter.level}"]`).focus({ preventScroll: true }); }; });
@@ -399,10 +409,12 @@ function learn(n) {
 function route() {
   stop();
   const [view, n] = (location.hash.slice(1) || 'quick').split('/');
-  const pages = { quick, questions, cards: () => { deal(); cards(); }, watch, learn: () => learn(Number(n) || 1) };
+  const pages = { quick, questions: () => { if (n) topic = ''; questions(); }, cards: () => { deal(); cards(); }, watch, learn: () => learn(Number(n) || 1) };
   (pages[view] || quick)();
   document.querySelectorAll('header nav a').forEach((a) => (a.hash === `#${pages[view] ? view : 'quick'}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   scrollTo(0, 0);
+  const wanted = view === 'questions' && n && app.querySelectorAll('details.q')[n - 1];
+  if (wanted) { wanted.open = true; wanted.scrollIntoView(); }
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', (e) => {
