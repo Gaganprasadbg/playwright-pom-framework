@@ -152,13 +152,56 @@ const page = await context.newPage(); // this is the `page` your test receives
 
 `inventoryPage.goto()` opens `/inventory.html`. The browser already has the cookie, so there's no login screen.
 
+### 🟢 Does the setup test run before every test?
+
+No. It runs **once per test run**. 100 tests need only 1 login.
+
+```
+setup (login)  -> runs 1 time
+test 1         -> new context + saved file
+test 100       -> new context + saved file
+```
+
+Before each test, Playwright only creates a new context and loads the file. `dependencies: ['setup']` belongs to the **project**, not to each test. It means "finish setup once before this project starts".
+
+| You run | Setup runs |
+|---|---|
+| All tests, or only one UI file | 1 time |
+| Chromium, Firefox and WebKit together | 1 time, shared by all |
+| 4 shards on CI | 1 time in each shard that has UI tests |
+| `--project=api` | 0 times, because `api` does not depend on it |
+| `--no-deps` | 0 times, so it uses the old file |
+
+If setup fails, it can run again as a retry.
+
+**Common mistake:** putting the login in `beforeEach`. That logs in 100 times. In TestNG words, setup is like `@BeforeSuite`, and `beforeEach` is like `@BeforeMethod`.
+
+**Interview answer:** "The setup project runs once per test run, not once per test. Every test then gets a new context loaded with the saved storage state."
+
 ### 🟢 Why is there an `expect` before saving the session?
 
 Clicking Login does not mean login has finished. Without the check, the file could be saved before the cookie exists, and every other test would start logged out.
 
-### 🟢 `storageState` appears in two places. What is the difference?
+### 🟢 Does the `storageState` line in the setup file apply the login to all browsers?
 
-`context.storageState({ path })` **saves** to the file. `use: { storageState: path }` **loads** from it.
+No. That line only **saves** the login. The line in the config **loads** it.
+
+| Where | Code | Job |
+|---|---|---|
+| `auth.setup.ts` | `page.context().storageState({ path: STORAGE_STATE })` | **Saves:** browser to file |
+| `playwright.config.ts` | `use: { storageState: STORAGE_STATE }` | **Loads:** file to browser |
+
+They are connected only because both use the same file path. Setup **makes** the wristband; the config **gives** it to each test.
+
+Only projects with `storageState` in their `use` start logged in. Here that is `chromium`, `firefox`, `webkit` and `mobile-chrome`, but not `setup` or `api`.
+
+| Missing | Result |
+|---|---|
+| The save line | No file, so tests fail (or use an old file) |
+| The load line | Tests start logged out |
+| `dependencies: ['setup']` | Setup may not run first, so the file may be missing or old |
+
+**Interview answer:** "The setup file saves the login state to a file. Every project that has `storageState` in its config starts its tests with that login."
 
 ### 🟢 Do all tests share one browser session?
 
